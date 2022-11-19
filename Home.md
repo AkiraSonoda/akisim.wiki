@@ -1,7 +1,7 @@
 # Content
 
-Intro [AkiSim](AkiSim)
-Versions [AkiSim Versions](Versions)
+1. Intro [AkiSim](AkiSim)
+1. Versions [AkiSim Versions](Versions)
 
 ## Development
 ### Testing
