@@ -1,3 +1,3 @@
 Welcome to the akisim wiki!
 
-Intro 
+Intro [AkiSim](AkiSim)
