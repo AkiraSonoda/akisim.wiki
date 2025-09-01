@@ -19,6 +19,9 @@ Currently there are several Branches in place:
 
 * master: the trunk of the AkiSim
 * develop: the development branch according to GitFlow
+* restructure major rearchitecting project
+
+Older Stuff
 * release/Aki-12: AkiSim based on OpenSim 0.7.5 with, SitTarget patch, splunk> logging and Surabaya wiring
 * fixes/Aki-11: AkiSim based on OpenSim 0.7.4 with SitTarget patch, splunk> logging and Surabaya wiring
 * fixes/0.7.4-metro: AkiSim with SitTarget patch, splunk> logging, adjustments for the Metropolis Grid, without Surabaya wiring
