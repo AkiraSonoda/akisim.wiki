@@ -19,7 +19,7 @@ Currently there are several Branches in place:
 
 * master: the trunk of the AkiSim
 * develop: the development branch according to GitFlow
-* restructure major rearchitecting project
+* [[Project: ReStructure]] major rearchitecting project
 
 Older Stuff
 * release/Aki-12: AkiSim based on OpenSim 0.7.5 with, SitTarget patch, splunk> logging and Surabaya wiring
