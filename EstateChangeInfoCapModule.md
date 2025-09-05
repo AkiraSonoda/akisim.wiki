@@ -1,10 +1,3 @@
----
-title:     [EstateChangeInfoCapModule]
-aliases:
-created:   2025-09-05 22:21
-tags:
----
-# About
 # EstateChangeInfoCapModule
 
 ## Overview
