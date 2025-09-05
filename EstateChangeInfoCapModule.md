@@ -1,5 +1,3 @@
-# EstateChangeInfoCapModule
-
 ## Overview
 
 The `EstateChangeInfoCapModule` is a region capability module that provides HTTP-based API access for modifying estate settings in OpenSim. It implements the `INonSharedRegionModule` interface and handles estate configuration changes through the Second Life/OpenSimulator capabilities system.
