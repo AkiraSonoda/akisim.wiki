@@ -380,7 +380,8 @@ Based on the code analysis, there isn't actually a separate "Flotsam Groups Modu
 - [ ] XBakes.Module
 - [ ] XCallingCard
 - [ ] EstateModule
-- [ ] EstateManagementModule
+- [x] EstateManagementModule
+- [x] [[EstateChangeInfoCapModule]]
 - [ ] OfflineIMConnectorModule
 - [ ] LindenUDPInfoModule
 - [ ] [[BetaGridLikeMoneyModule]]
