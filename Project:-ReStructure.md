@@ -373,7 +373,7 @@ Based on the code analysis, there isn't actually a separate "Flotsam Groups Modu
 - [ ] UrlModule
 - [ ] UploadBakedTextureModule
 - [ ] UploadObjectAssetModule
-- [ ] ObjectAdd
+- [ ] [[ObjectAdd]]
 
 ## Miscellaneous
 - [ ] AutoBackupModule
