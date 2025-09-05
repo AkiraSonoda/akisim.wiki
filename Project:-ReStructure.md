@@ -386,7 +386,7 @@ Based on the code analysis, there isn't actually a separate "Flotsam Groups Modu
 - [x] [[EstateChangeInfoCapModule]]
 - [ ] OfflineIMConnectorModule
 - [ ] LindenUDPInfoModule
-- [ ] [[BetaGridLikeMoneyModule]]
+- [x] [[BetaGridLikeMoneyModule]]
 
 ## Connectors
 ### Local Service Connectors  
