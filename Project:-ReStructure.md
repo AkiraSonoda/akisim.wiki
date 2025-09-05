@@ -383,6 +383,7 @@ Based on the code analysis, there isn't actually a separate "Flotsam Groups Modu
 - [ ] XCallingCard
 - [ ] EstateModule
 - [x] EstateManagementModule
+- [x] [[EstateAcessCapModule]]
 - [x] [[EstateChangeInfoCapModule]]
 - [ ] OfflineIMConnectorModule
 - [ ] LindenUDPInfoModule
