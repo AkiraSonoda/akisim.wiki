@@ -1,37 +1,3 @@
-# Setup Development Environment
-
-[[Akisim development configuration]]
-
-## CachyOs Machine
-### Akisim development Instance
-#### Default to Linux paths
-```
-PACKAGING_DIR := $(HOME)/opensim/packaging
-SOURCE_DIR := $(HOME)/src/akisim
-DELTA_BIN := $(HOME)/src/akisim/doc/bin_delta/akisim_phpgrid_lin
-SRC_BIN := $(HOME)/src/akisim/bin
-DEST_DIR := $(HOME)/opensim/grid/akisim
-```
-
-### Current productive Akisim Instance
-#### Default to Linux paths
-```
-PACKAGING_DIR := $(HOME)/opensim/packaging
-SOURCE_DIR := $(HOME)/src/0.9.3.0_akisim/akisim
-DELTA_BIN := $(HOME)/src/akisim/doc/bin_delta/akisim_phpgrid_lin
-SRC_BIN := $(HOME)/src/0.9.3.0_akisim/akisim/bin
-DEST_DIR := $(HOME)/opensim/grid/working
-```
-All clean / build /deploy should be done with the Make Utility
-
-## Threading
-[[Threading]]
-
-# Projects
-## 0.9.3.0
-### pretty important changes in config
-	[Extension(Path = "/OpenSim/RegionModules", NodeName = "RegionModule", Id = "LLLoginServiceInConnectorModule")] // This module is used in Standalone only
-
 # restructure
 ## Goal
 	1. [ ] Flat Directory Structure
@@ -580,14 +546,49 @@ LLLoginServiceInConnector.cs
 Scene.cs
 
 
-
-
-
 # Testing
 Tests:
 ![[image.png]]
 
 ![[image 1.png]]©
+
+# Setup Development Environment
+
+[[Akisim development configuration]]
+
+## CachyOs Machine
+### Akisim development Instance
+#### Default to Linux paths
+```
+PACKAGING_DIR := $(HOME)/opensim/packaging
+SOURCE_DIR := $(HOME)/src/akisim
+DELTA_BIN := $(HOME)/src/akisim/doc/bin_delta/akisim_phpgrid_lin
+SRC_BIN := $(HOME)/src/akisim/bin
+DEST_DIR := $(HOME)/opensim/grid/akisim
+```
+
+### Current productive Akisim Instance
+#### Default to Linux paths
+```
+PACKAGING_DIR := $(HOME)/opensim/packaging
+SOURCE_DIR := $(HOME)/src/0.9.3.0_akisim/akisim
+DELTA_BIN := $(HOME)/src/akisim/doc/bin_delta/akisim_phpgrid_lin
+SRC_BIN := $(HOME)/src/0.9.3.0_akisim/akisim/bin
+DEST_DIR := $(HOME)/opensim/grid/working
+```
+All clean / build /deploy should be done with the Make Utility
+
+## Threading
+[[Threading]]
+
+# Projects
+## 0.9.3.0
+### pretty important changes in config
+	[Extension(Path = "/OpenSim/RegionModules", NodeName = "RegionModule", Id = "LLLoginServiceInConnectorModule")] // This module is used in Standalone only
+
+
+
+
 
 
 Web Links:
