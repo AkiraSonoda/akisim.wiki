@@ -1,23 +1,28 @@
-## Motivation
+# Motivation
 AkiSim is a fork of the OpenSim Metaverse Server. The motivation to create a fork came in November 2011 when a bug was fixed which caused all SitTargets to be adjusted. There was a workaround created ( with some implications ) which was not accepted by the OpenSim Developers.
 
-With the new Viewer especially the Version 3 Viewers (V3) like Firestorm, Zen, Teapot even the V3 Viewers with backported V1 User Interface like Cool VL Viewer or Singularity, we found major scalability issues especially in the mono environment, especially in the Capabilities (CAPS):
+During the years a lot of fixes and enhancements were integrated mainly the work from Freaky Tech (ft-). But the structure was mainly kept intact in order to reduce merge Conflicts with the original OpenSim to a minimum. But the Situation was not satisfying. 
 
-* FetchinventoryDescendents2
-* Fetchinventory2
-* GetTexture
-* GetMesh
+Therefore I startet [[Project: ReStructure]]. For details follow the link.
 
-In a first effort we implemented extended Statistics which are written into a log file and analyzed and graphically presented using splunk>. With those analysis we were able to figure out the four caps mentioned above were the source of our problems.  
+The idea: 
 
-Because those caps are mostly services provided to the viewer and do not interfere with the Simulator ( SceneGraph, Scripting ) we saw no need to have those Services inside the OpenSim Region Server, negatively impacting the User Experience and stability. Because some flaws in the current mono code (Number of possible connections between two distinct IP Addresses), we decided to externalize those services.
+- The Sim must be more maintainable.
+- I don't need a Standalone Sim
+- I don't need a Robust Grid Server ( PhpGridServer from Freaky Tech )
+- I want a modern build system
+- I want to get rid of old Stuff at the moment Mono.Addins
+- I only want Modules I really use. Sim will be purely Hypergrid
+- better documentation
+- better test coverage
 
-Therefore another Project was launched named "Surabaya" which is actually a JEE Server providing the mentioned Capabilities to the Viewer. In Order to wire AkiSim and Surabaya together some minor changes had to be made to the OpenSim (AkiSim) code, which will never be part of the official OpenSim implementation.
+- and many more ideas
+
 
 ## Flavors of Aki Sim
 Currently there are several Branches in place:
 
-* master: the trunk of the AkiSim
+* Latest tag in Production: 0.9.3.0_Aki_DotnetArriba
 * develop: the development branch according to GitFlow
 * [[Project: ReStructure]] major rearchitecting project
 
@@ -26,10 +31,3 @@ Older Stuff
 * fixes/Aki-11: AkiSim based on OpenSim 0.7.4 with SitTarget patch, splunk> logging and Surabaya wiring
 * fixes/0.7.4-metro: AkiSim with SitTarget patch, splunk> logging, adjustments for the Metropolis Grid, without Surabaya wiring
 * standalone: AkiSim based on OpenSim 0.7.4 with SitTarget Patch, splunk> logging, without Surabaya wiring
-
-## Future plans
-1. Finalize release/Aki-12 ( together with Surabaya 0.5 )
-2. Adding more Services to Surabaya
-3. remove unnecessary code from AkiSim. Because AkiSim is a pure OpenSim Region Server. Not intended for Standalone usage, not intended for Grid Server usage, hopefully a lot of unnecessary code can be removed making the implementation better maintainable and less error prone.
-
-In the long term AkiSim should be a minimal bare-bone light-weight RegionServer handling the LindenLab UDP protocol and a script executor and most of the heavy weight services are outsourced to the Surabaya implementation.  
