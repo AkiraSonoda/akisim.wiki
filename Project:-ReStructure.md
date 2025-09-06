@@ -19,6 +19,7 @@ WiP Sim starts, but login ends in a cloud and Land Texture is not drawn
 ZeroMesher
 BasicPhysics
 POSPhysicsScene
+FreeSwitchVoiceModule
 ```
 
 # Modules in Akisim (159 modules)
@@ -38,7 +39,6 @@ Or for ubODE Physics:
 ## Communication & Messaging
 - [ ] ChatModule
 - [ ] EmailModule
-- [ ] FreeSwitchVoiceModule
 - [ ] VivoxVoiceModule
 - [ ] InstantMessageModule
 - [ ] MessageTransferModule
