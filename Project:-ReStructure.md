@@ -1,4 +1,4 @@
-# restructure
+# Project restructure
 ## Goal
 	1. [ ] Flat Directory Structure
 	2. [ ] Nuke as build System
