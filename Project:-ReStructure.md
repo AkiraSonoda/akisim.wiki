@@ -22,7 +22,6 @@ ZeroMesher
 # Missing Modules in Akisim (159 modules)
 
 ## Physics Engines
-- [ ] BasicPhysicsScene
 - [x] [[BSScene]]
 - [x] [[OpenSim.Region.PhysicsModule.BulletS.ExtendedPhysics]]
 - [x] [[Meshmerizer]]
