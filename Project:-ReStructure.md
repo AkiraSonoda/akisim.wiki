@@ -23,13 +23,16 @@ BasicPhysics
 # Missing Modules in Akisim (159 modules)
 
 ## Physics Engines
-- [x] [[BSScene]]
-- [x] [[OpenSim.Region.PhysicsModule.BulletS.ExtendedPhysics]]
-- [x] [[PhysicsParameters]]
-- [x] [[Meshmerizer]]
----
-- [x] [[ubODEPhysicsScene]]
-- [x] [[ubODEMeshmerizer]]
+Use them together 
+- [x] [[BSScene]] - Mandatory
+- [x] [[Meshmerizer]] - Mandatory
+
+- [x] [[OpenSim.Region.PhysicsModule.BulletS.ExtendedPhysics]] - Optional
+- [x] [[PhysicsParameters]] - Optional
+
+Or for ubOde:
+- [x] [[ubODEPhysicsScene]] - Mandatory
+- [x] [[ubODEMeshmerizer]] - Mandatory
 
 
 ## Communication & Messaging
