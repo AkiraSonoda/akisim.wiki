@@ -57,11 +57,11 @@ WiP Sim starts, but login ends in a cloud and Land Texture is not drawn
 ## Physics Engines
 - [ ] BasicPhysicsScene
 - [x] [[BSScene]]
+- [x] [[OpenSim.Region.PhysicsModule.BulletS.ExtendedPhysics]]
 - [ ] POSPhysicsScene
 - [ ] ubODEPhysicsScene
 - [ ] ubODEMeshmerizer
 - [ ] ZeroMesher
-- [ ] OpenSim.Region.PhysicsModule.BulletS.ExtendedPhysics
 - [ ] PhysicsParameters
 
 ## Communication & Messaging
