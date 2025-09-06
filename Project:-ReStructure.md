@@ -29,7 +29,7 @@ BasicPhysics
 - [ ] POSPhysicsScene
 - [x] [[ubODEPhysicsScene]]
 - [x] [[ubODEMeshmerizer]]
-- [ ] PhysicsParameters
+- [x] [[PhysicsParameters]]
 
 ## Communication & Messaging
 - [ ] ChatModule
