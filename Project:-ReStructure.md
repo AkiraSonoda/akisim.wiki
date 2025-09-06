@@ -26,7 +26,6 @@ BasicPhysics
 Use them together 
 - [x] [[BSScene]] - Mandatory
 - [x] [[Meshmerizer]] - Mandatory
-
 - [x] [[OpenSim.Region.PhysicsModule.BulletS.ExtendedPhysics]] - Optional
 - [x] [[PhysicsParameters]] - Optional
 
