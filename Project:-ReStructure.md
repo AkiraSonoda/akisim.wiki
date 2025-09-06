@@ -28,7 +28,6 @@ WiP Sim starts, but login ends in a cloud and Land Texture is not drawn
 - [ ] POSPhysicsScene
 - [ ] ubODEPhysicsScene
 - [x] [[ubODEMeshmerizer]]
-- [ ] ZeroMesher
 - [ ] PhysicsParameters
 
 ## Communication & Messaging
