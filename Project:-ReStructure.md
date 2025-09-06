@@ -242,7 +242,7 @@ WiP Sim starts, but login ends in a cloud and Land Texture is not drawn
 - [ ] SpecialUI
 - [ ] UrlModule
 - [ ] UploadBakedTextureModule
-- [ ] UploadObjectAssetModule
+- [x] [[UploadObjectAssetModule]]
 - [x] [[ObjectAddModule]]  
 
 ## Miscellaneous
