@@ -23,7 +23,7 @@ BasicPhysics
 # Missing Modules in Akisim (159 modules)
 
 ## Physics Engines
-Use them together 
+Use them together for BulletSim
 - [x] [[BSScene]] - Mandatory
 - [x] [[Meshmerizer]] - Mandatory
 - [x] [[OpenSim.Region.PhysicsModule.BulletS.ExtendedPhysics]] - Optional
