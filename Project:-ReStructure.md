@@ -27,7 +27,7 @@ ZeroMesher
 - [x] [[OpenSim.Region.PhysicsModule.BulletS.ExtendedPhysics]]
 - [x] [[Meshmerizer]]
 - [ ] POSPhysicsScene
-- [ ] ubODEPhysicsScene
+- [x] [[ubODEPhysicsScene]]
 - [x] [[ubODEMeshmerizer]]
 - [ ] PhysicsParameters
 
