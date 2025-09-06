@@ -20,6 +20,7 @@ ZeroMesher
 BasicPhysics
 POSPhysicsScene
 FreeSwitchVoiceModule
+MessageTransferModule
 ```
 
 # Modules in Akisim (still incomplete probably)
