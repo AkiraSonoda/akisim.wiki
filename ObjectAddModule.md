@@ -1,5 +1,3 @@
-# ObjectAdd Module
-
 ## Overview
 
 The `ObjectAdd` module is a region capability module that handles HTTP-based object creation requests in OpenSim. It provides a capabilities endpoint that allows clients to create primitive objects (prims) in the virtual world through POST requests containing object geometry and property data.
