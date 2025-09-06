@@ -18,9 +18,10 @@ WiP Sim starts, but login ends in a cloud and Land Texture is not drawn
 [Extension(Path = "/OpenSim/RegionModules", NodeName = "RegionModule", Id = "LLLoginServiceInConnectorModule")] // This module is used in Standalone only
 ZeroMesher
 BasicPhysics
+POSPhysicsScene
 ```
 
-# Missing Modules in Akisim (159 modules)
+# Modules in Akisim (159 modules)
 
 ## Physics Engines - Only BulletSim or ubODE available
 Use them together for BulletSim
