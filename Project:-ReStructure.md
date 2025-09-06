@@ -29,7 +29,7 @@ Use them together for BulletSim
 - [x] [[OpenSim.Region.PhysicsModule.BulletS.ExtendedPhysics]] - Optional
 - [x] [[PhysicsParameters]] - Optional
 
-Or for ubOde:
+Or for ubODE Physics:
 - [x] [[ubODEPhysicsScene]] - Mandatory
 - [x] [[ubODEMeshmerizer]] - Mandatory
 
