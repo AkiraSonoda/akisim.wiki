@@ -56,7 +56,7 @@ WiP Sim starts, but login ends in a cloud and Land Texture is not drawn
 
 ## Physics Engines
 - [ ] BasicPhysicsScene
-- [ ] BulletSPhysicsScene
+- [x] [[BSScene]]
 - [ ] POSPhysicsScene
 - [ ] ubODEPhysicsScene
 - [ ] ubODEMeshmerizer
