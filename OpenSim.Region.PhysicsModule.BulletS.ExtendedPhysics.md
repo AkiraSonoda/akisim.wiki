@@ -1,9 +1,3 @@
----
-title:     [OpenSim.Region.PhysicsModule.BulletS.ExtendedPhysics]
-aliases:
-created:   2025-09-06 20:02
-tags:
----
 # ExtendedPhysics Module (BulletSim)
 
 ## Overview
