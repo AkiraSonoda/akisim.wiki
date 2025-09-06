@@ -26,7 +26,6 @@ BasicPhysics
 - [x] [[BSScene]]
 - [x] [[OpenSim.Region.PhysicsModule.BulletS.ExtendedPhysics]]
 - [x] [[Meshmerizer]]
-- [ ] POSPhysicsScene
 - [x] [[ubODEPhysicsScene]]
 - [x] [[ubODEMeshmerizer]]
 - [x] [[PhysicsParameters]]
