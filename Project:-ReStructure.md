@@ -23,6 +23,7 @@ WiP Sim starts, but login ends in a cloud and Land Texture is not drawn
 - [x] OfflineMessageModule in CoreModules is the older V1 module
 - [x] IRCBridgeModule  // Does anybody still know what's IRC module was experimental
 - [x] IRCStackModule   // d.o. 
+- [x] LureModule       // Only for Standalone and Grid Configurations Hypergrid uses the HGLureModule 
 
 # Modules in Akisim (still incomplete probably)
 
@@ -53,7 +54,6 @@ Or for ubODE Physics:
 - [x] [[FriendsModule]]
 - [x] [[FriendsCommandModule]]
 - [x] [[HGFriendsModule]]
-- [ ] LureModule
 - [ ] HGLureModule
 - [ ] GesturesModule
 
