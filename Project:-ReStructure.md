@@ -43,6 +43,8 @@ Or for ubODE Physics:
 - [x] [[EmailModule]]
 - [x] [[VivoxVoiceModule]]
 - [x] [[InstantMessageModule]]
+- [x] [[MuteListModule]]
+- [x] [[PresenceModule]]
 - [x] [[HGMessageTransferModule]]
 - [x] [[OfflineIMRegionModule]] in OpenSim.Addons.OfflineIM is the newer V2 module / Mono.Addins removed
 
@@ -186,7 +188,6 @@ Or for ubODE Physics:
 
 ## Security & Access Control
 - [ ] IPBanModule
-- [ ] MuteListModule
 - [ ] PrimLimitsModule
 
 ## Grid & Hypergrid
@@ -198,7 +199,6 @@ Or for ubODE Physics:
 - [ ] NPCModule
 - [ ] ConciergeModule
 - [ ] CombatModule
-- [ ] PresenceModule
 - [ ] WorldViewModule
 - [ ] CameraOnlyMode
 
