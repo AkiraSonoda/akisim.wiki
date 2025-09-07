@@ -14,14 +14,15 @@ Done, works but not yet optimized
 WiP Sim starts, but login ends in a cloud and Land Texture is not drawn
 
 ##### Modules removed
-```
-[Extension(Path = "/OpenSim/RegionModules", NodeName = "RegionModule", Id = "LLLoginServiceInConnectorModule")] // This module is used in Standalone only
-ZeroMesher
-BasicPhysics
-POSPhysicsScene
-FreeSwitchVoiceModule
-MessageTransferModule
-OfflineMessageModule in CoreModules is the older V1 module
+- [x] LLLoginServiceInConnectorModule // This module is used in Standalone only
+- [x] ZeroMesher
+- [x] BasicPhysics
+- [x] POSPhysicsScene
+- [x] FreeSwitchVoiceModule
+- [x] MessageTransferModule
+- [x] OfflineMessageModule in CoreModules is the older V1 module
+- [x] IRCBridgeModule  // Does anybody still know what's IRC module was experimental
+- [x] IRCStackModule   // d.o. 
 ```
 
 # Modules in Akisim (still incomplete probably)
@@ -45,8 +46,7 @@ Or for ubODE Physics:
 - [ ] InstantMessageModule
 - [x] [[HGMessageTransferModule]]
 - [x] [[OfflineIMRegionModule]] in OpenSim.Addons.OfflineIM is the newer V2 module / Mono.Addins removed
-- [ ] IRCBridgeModule 
-- [ ] IRCStackModule
+
 
 ## Friends & Social
 - [ ] FriendsModule
