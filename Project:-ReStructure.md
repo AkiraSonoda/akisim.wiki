@@ -44,7 +44,7 @@ Or for ubODE Physics:
 - [ ] VivoxVoiceModule
 - [ ] InstantMessageModule
 - [x] [[HGMessageTransferModule]]
-- [x] OfflineIMRegionModule in OpenSim.Addons.OfflineIM is the newer V2 module (as it's in the addons package) Mono.Addins removed
+- [x] [[OfflineIMRegionModule]] in OpenSim.Addons.OfflineIM is the newer V2 module / Mono.Addins removed
 - [ ] IRCBridgeModule 
 - [ ] IRCStackModule
 
