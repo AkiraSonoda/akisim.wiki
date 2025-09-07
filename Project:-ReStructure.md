@@ -21,6 +21,7 @@ BasicPhysics
 POSPhysicsScene
 FreeSwitchVoiceModule
 MessageTransferModule
+OfflineMessageModule in CoreModules is the older V1 module
 ```
 
 # Modules in Akisim (still incomplete probably)
@@ -43,7 +44,6 @@ Or for ubODE Physics:
 - [ ] VivoxVoiceModule
 - [ ] InstantMessageModule
 - [x] [[HGMessageTransferModule]]
-- [ ] (remove) OfflineMessageModule in CoreModules is the older V1 module ( will be removed )
 - [x] OfflineIMRegionModule in OpenSim.Addons.OfflineIM is the newer V2 module (as it's in the addons package) Mono.Addins removed
 - [ ] IRCBridgeModule 
 - [ ] IRCStackModule
