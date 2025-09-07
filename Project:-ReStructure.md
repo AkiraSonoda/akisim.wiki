@@ -39,7 +39,7 @@ Or for ubODE Physics:
 
 
 ## Communication & Messaging
-- [ ] ChatModule
+- [x] [[ChatModule]]
 - [ ] EmailModule
 - [ ] VivoxVoiceModule
 - [ ] InstantMessageModule
