@@ -46,7 +46,7 @@ Or for ubODE Physics:
 - [x] [[MuteListModule]]
 - [x] [[PresenceModule]]
 - [x] [[HGMessageTransferModule]]
-- [x] [[OfflineIMRegionModule]] in OpenSim.Addons.OfflineIM is the newer V2 module / Mono.Addins removed
+- [x] [[OfflineIMRegionModule]] in OpenSim.Addons.OfflineIM is the newer V2 module
 
 
 ## Friends & Social
