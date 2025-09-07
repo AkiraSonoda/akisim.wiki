@@ -1,9 +1,3 @@
----
-title:     [ChatModule]
-aliases:
-created:   2025-09-07 12:09
-tags:
----
 # ChatModule Documentation
 
 ## Overview
