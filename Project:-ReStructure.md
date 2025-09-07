@@ -51,7 +51,7 @@ Or for ubODE Physics:
 
 ## Friends & Social
 - [x] [[FriendsModule]]
-- [ ] FriendsCommandModule
+- [x] [[FriendsCommandModule]]
 - [ ] HGFriendsModule
 - [ ] LureModule
 - [ ] HGLureModule
