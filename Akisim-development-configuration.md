@@ -78,11 +78,11 @@ graph TD
     AKISIM_SRC_W -.->|"📋 package"| PACK_W
     
     %% Styling
-    classDef sourceDir fill:#fbbf24,stroke:#d97706,stroke-width:2px
-    classDef destDir fill:#dbeafe,stroke:#60a5fa,stroke-width:2px
-    classDef binDir fill:#fed7aa,stroke:#ea580c,stroke-width:2px
-    classDef solutionFile fill:#fde68a,stroke:#f59e0b,stroke-width:2px
-    classDef osDir fill:#e5e7eb,stroke:#9ca3af,stroke-width:1px
+    classDef sourceDir stroke:#d97706,stroke-width:2px
+    classDef destDir stroke:#60a5fa,stroke-width:2px
+    classDef binDir stroke:#ea580c,stroke-width:2px
+    classDef solutionFile stroke:#f59e0b,stroke-width:2px
+    classDef osDir stroke:#9ca3af,stroke-width:1px
     
     class AKISIM_SRC_L,AKISIM_SRC_W sourceDir
     class AKISIM_L,KOSUAI,PACK_L,PACK_W destDir
