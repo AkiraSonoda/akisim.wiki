@@ -55,7 +55,7 @@ Or for ubODE Physics:
 - [x] [[FriendsCommandModule]]
 - [x] [[HGFriendsModule]]
 - [x] [[HGLureModule]]
-- [ ] GesturesModule
+- [x] [[GesturesModule]]
 
 ## Groups System
 
