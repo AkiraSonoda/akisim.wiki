@@ -41,7 +41,7 @@ Or for ubODE Physics:
 ## Communication & Messaging
 - [x] [[ChatModule]]
 - [x] [[EmailModule]]
-- [ ] VivoxVoiceModule
+- [x] [[VivoxVoiceModule]]
 - [ ] InstantMessageModule
 - [x] [[HGMessageTransferModule]]
 - [x] [[OfflineIMRegionModule]] in OpenSim.Addons.OfflineIM is the newer V2 module / Mono.Addins removed
