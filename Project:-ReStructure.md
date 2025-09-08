@@ -72,7 +72,7 @@ Or for ubODE Physics:
 - [x] [[GroupsServiceRemoteConnectorModule]] GroupsServiceHGConnectorModule depends on it
 
 ## User Management & Profiles
-- [ ] UserManagementModule
+- [x] [[UserManagementModule]]
 - [ ] UserProfilesModule
 - [ ] UserCommandsModule
 - [ ] HGUserManagementModule
