@@ -73,7 +73,7 @@ Or for ubODE Physics:
 
 ## User Management & Profiles
 - [x] [[UserManagementModule]]
-- [ ] UserProfilesModule
+- [x] [[UserProfileModule]]
 - [ ] UserCommandsModule
 - [x] [[HGUserManagementModule]]
 - [ ] BasicProfileModule
