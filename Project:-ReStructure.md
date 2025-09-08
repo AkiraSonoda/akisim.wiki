@@ -25,6 +25,8 @@ WiP Sim starts, but login ends in a cloud and Land Texture is not drawn
 - [x] IRCStackModule   // d.o. 
 - [x] LureModule       // Only for Standalone and Grid Configurations Hypergrid uses the HGLureModule
 - [x] GroupsModule     // The old groups Module
+- [x] XmlRpcGroups
+- [x] XmlRpcGroupsMessaging
 
 # Modules in Akisim (still incomplete probably)
 
