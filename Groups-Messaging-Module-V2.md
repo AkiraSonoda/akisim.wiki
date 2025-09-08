@@ -204,8 +204,8 @@ When debug mode is enabled, the module logs:
 - **Cleaner architecture** - Separated from XmlRpc dependencies
 
 ## Related Documentation
-- [Groups Module V2](GroupsModuleV2.md)
-- [Groups Service HG Connector Module](GroupsServiceHGConnectorModule.md)
+- [[Groups Module V2]]
+- [[Groups Service HG Connector Module]]
 
 
 
