@@ -205,7 +205,7 @@ When debug mode is enabled, the module logs:
 
 ## Related Documentation
 - [[Groups Module V2]]
-- [[Groups Service HG Connector Module]]
+- [[GroupsServiceHGConnectorModule]]
 
 
 
