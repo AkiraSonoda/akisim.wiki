@@ -63,7 +63,7 @@ Or for ubODE Physics:
 [[GroupsModules]]
 
 - [x] [[Groups Module V2]]
-- [ ] GroupsMessagingModule (multiple instances)
+- [x] [[Groups Messaging Module V2]] 
 - [x] [[GroupsServiceHGConnectorModule]]
 - [ ] GroupsServiceLocalConnectorModule
 - [ ] GroupsServiceRemoteConnectorModule
