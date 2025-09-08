@@ -29,6 +29,7 @@ WiP Sim starts, but login ends in a cloud and Land Texture is not drawn
 - [x] XmlRpcGroupsMessaging
 - [x] GroupsServiceLocalConnectorModule (only for local and non-hypergrid)
 - [x] XmlRpcGroupsServicesConnectorModule
+- [x] BasicProfileModule
 
 # Modules in Akisim (still incomplete probably)
 
@@ -76,7 +77,6 @@ Or for ubODE Physics:
 - [x] [[UserProfileModule]]
 - [ ] UserCommandsModule
 - [x] [[HGUserManagementModule]]
-- [ ] BasicProfileModule
 - [x] AgentPreferencesModule / Mono.Addins removed
 - [ ] AppearanceInfoModule
 - [ ] AvatarPickerSearchModule
