@@ -1,4 +1,4 @@
-# GroupsServiceHGConnectorModule
+# GroupsServiceHGConnectorModule Documentation
 
 ## Overview
 
