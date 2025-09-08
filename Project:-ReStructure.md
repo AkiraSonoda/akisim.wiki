@@ -27,6 +27,9 @@ WiP Sim starts, but login ends in a cloud and Land Texture is not drawn
 - [x] GroupsModule     // The old groups Module
 - [x] XmlRpcGroups
 - [x] XmlRpcGroupsMessaging
+- [x] GroupsServiceLocalConnectorModule (only for local and non-hypergrid)
+- [x] GroupsServiceRemoteConnectorModule
+- [x] XmlRpcGroupsServicesConnectorModule
 
 # Modules in Akisim (still incomplete probably)
 
@@ -67,9 +70,6 @@ Or for ubODE Physics:
 - [x] [[Groups Module V2]]
 - [x] [[Groups Messaging Module V2]] 
 - [x] [[GroupsServiceHGConnectorModule]]
-- [ ] GroupsServiceLocalConnectorModule
-- [ ] GroupsServiceRemoteConnectorModule
-- [ ] XmlRpcGroupsServicesConnectorModule
 
 ## User Management & Profiles
 - [ ] UserManagementModule
