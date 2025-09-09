@@ -1,9 +1,3 @@
-<script>
-window.location.href = "https://github.com/AkiraSonoda/akisim/wiki/AkiSim";
-</script>
-
-
-
 # Motivation
 AkiSim is a fork of the OpenSim Metaverse Server. The motivation to create a fork came in November 2011 when a bug was fixed which caused all SitTargets to be adjusted. There was a workaround created ( with some implications ) which was not accepted by the OpenSim Developers.
 
