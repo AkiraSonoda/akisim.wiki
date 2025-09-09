@@ -75,10 +75,10 @@ Or for ubODE Physics:
 ## User Management & Profiles
 - [x] [[UserManagementModule]]
 - [x] [[UserProfileModule]]
-- [ ] [[UserCommandsModule]]
+- [x] [[UserCommandsModule]]
 - [x] [[HGUserManagementModule]]
 - [x] [[AgentPreferencesModule]] 
-- [ ] AppearanceInfoModule
+- [x] [[AppearanceInfoModule]]
 - [ ] AvatarPickerSearchModule
 
 ## Service Connectors (Local)
