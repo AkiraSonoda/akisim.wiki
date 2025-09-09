@@ -79,7 +79,7 @@ Or for ubODE Physics:
 - [x] [[HGUserManagementModule]]
 - [x] [[AgentPreferencesModule]] 
 - [x] [[AppearanceInfoModule]]
-- [ ] AvatarPickerSearchModule
+- [x] [[AvatarPickerSearchModule]]
 
 ## Service Connectors (Local)
 - [ ] LocalAgentPreferencesServicesConnector
