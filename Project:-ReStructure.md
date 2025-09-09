@@ -77,7 +77,7 @@ Or for ubODE Physics:
 - [x] [[UserProfileModule]]
 - [ ] UserCommandsModule
 - [x] [[HGUserManagementModule]]
-- [x] AgentPreferencesModule / Mono.Addins removed
+- [x] [[AgentPreferencesModule]] 
 - [ ] AppearanceInfoModule
 - [ ] AvatarPickerSearchModule
 
