@@ -7,14 +7,14 @@ Therefore I startet [[Project: ReStructure]]. For details follow the link.
 
 The idea: 
 
-- The Sim must be more maintainable.
-- I don't need a Standalone Sim
-- I don't need a Robust Grid Server ( included is PhpGridServer from Freaky Tech )
-- I want a modern build system
-- I want to get rid of old Stuff: at the moment Mono.Addins
-- I only want Modules I really use. Sim will be purely Hypergrid
-- better documentation
-- better test coverage
+- [ ] The Sim must be more maintainable.
+- [ ] I don't need a Standalone Sim
+- [ ] I don't need a Robust Grid Server ( included is PhpGridServer from Freaky Tech )
+- [ ] I want a modern build system
+- [ ] I want to get rid of old Stuff: at the moment Mono.Addins
+- [ ] I only want Modules I really use. Sim will be purely Hypergrid
+- [ ] better documentation
+- [ ] better test coverage
 
 - and many more ideas
 
