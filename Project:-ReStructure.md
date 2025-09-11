@@ -30,6 +30,19 @@ WiP Sim starts, but login ends in a cloud and Land Texture is not drawn
 - [x] GroupsServiceLocalConnectorModule (only for local and non-hypergrid)
 - [x] XmlRpcGroupsServicesConnectorModule
 - [x] BasicProfileModule
+- [x] LocalAgentPreferencesServicesConnector
+- [x] LocalAssetServicesConnector
+- [x] LocalAuthenticationServicesConnector
+- [x] LocalAvatarServicesConnector
+- [x] LocalGridUserServicesConnector
+- [x] LocalInventoryServicesConnector
+- [x] LocalLandServicesConnector
+- [x] LocalMuteListServicesConnector
+- [x] LocalPresenceServicesConnector
+- [x] LocalSimulationConnectorModule
+- [x] LocalUserAccountServicesConnector
+- [x] LocalUserProfilesServicesConnector
+
 
 # Modules in Akisim (still incomplete probably)
 
@@ -82,19 +95,7 @@ Or for ubODE Physics:
 - [x] [[AvatarPickerSearchModule]]
 
 ## Service Connectors (Local)
-- [ ] LocalAgentPreferencesServicesConnector
-- [ ] LocalAssetServicesConnector
-- [ ] LocalAuthenticationServicesConnector
-- [ ] LocalAuthorizationServicesConnector
-- [ ] LocalAvatarServicesConnector
-- [ ] LocalGridUserServicesConnector
-- [ ] LocalInventoryServicesConnector
-- [ ] LocalLandServicesConnector
-- [ ] LocalMuteListServicesConnector
-- [ ] LocalPresenceServicesConnector
-- [ ] LocalSimulationConnectorModule
-- [ ] LocalUserAccountServicesConnector
-- [ ] LocalUserProfilesServicesConnector
+- [ ] [[LocalAuthorizationServicesConnector]] / GridHypergrid mode still uses the local authorization connector. Authorization is typically handled locally at the region level for security and performance reasons, even in grid mode. So I should not remove this connector.
 
 ## Service Connectors (Remote)
 - [x] RemoteAgentPreferencesServicesConnector / Mono.Addins removed
