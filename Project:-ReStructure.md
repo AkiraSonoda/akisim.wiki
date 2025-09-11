@@ -95,7 +95,7 @@ Or for ubODE Physics:
 - [x] [[AvatarPickerSearchModule]]
 
 ## Service Connectors (Local)
-- [ ] [[LocalAuthorizationServicesConnector]] / GridHypergrid mode still uses the local authorization connector. Authorization is typically handled locally at the region level for security and performance reasons, even in grid mode. So I should not remove this connector.
+- [x] [[LocalAuthorizationServicesConnector]] / GridHypergrid mode still uses the local authorization connector. Authorization is typically handled locally at the region level for security and performance reasons, even in grid mode. So I should not remove this connector.
 
 ## Service Connectors (Remote)
 - [x] [[RemoteAgentPreferencesServicesConnector]]
