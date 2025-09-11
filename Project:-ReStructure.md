@@ -98,17 +98,17 @@ Or for ubODE Physics:
 - [ ] [[LocalAuthorizationServicesConnector]] / GridHypergrid mode still uses the local authorization connector. Authorization is typically handled locally at the region level for security and performance reasons, even in grid mode. So I should not remove this connector.
 
 ## Service Connectors (Remote)
-- [x] RemoteAgentPreferencesServicesConnector / Mono.Addins removed
-- [x] RemoteAuthenticationServicesConnector / Mono.Addins removed
-- [x] [[RemoteAuthorizationServicesConnector]] / Mono.Addins removed
-- [x] RemoteAvatarServicesConnector / Mono.Addins removed
-- [x] RemoteGridUserServicesConnector / Mono.Addins removed
-- [x] RemoteLandServicesConnector / Mono.Addins removed
-- [x] RemoteMuteListServicesConnector / Mono.Addins removed
-- [x] RemotePresenceServicesConnector / Mono.Addins removed
-- [x] RemoteSimulationConnectorModule / Mono.Addins removed
-- [x] RemoteUserAccountServicesConnector / Mono.Addins removed
-- [x] RemoteXInventoryServicesConnector /Mono.Addins removed
+- [x] [[RemoteAgentPreferencesServicesConnector]]
+- [ ] RemoteAuthenticationServicesConnector / Mono.Addins removed
+- [ ] [[RemoteAuthorizationServicesConnector]] / Mono.Addins removed
+- [ ] RemoteAvatarServicesConnector / Mono.Addins removed
+- [ ] RemoteGridUserServicesConnector / Mono.Addins removed
+- [ ] RemoteLandServicesConnector / Mono.Addins removed
+- [ ] RemoteMuteListServicesConnector / Mono.Addins removed
+- [ ] RemotePresenceServicesConnector / Mono.Addins removed
+- [ ] RemoteSimulationConnectorModule / Mono.Addins removed
+- [ ] RemoteUserAccountServicesConnector / Mono.Addins removed
+- [ ] RemoteXInventoryServicesConnector /Mono.Addins removed
 
 ## Service In-Connectors
 - [ ] AssetServiceInConnectorModule
