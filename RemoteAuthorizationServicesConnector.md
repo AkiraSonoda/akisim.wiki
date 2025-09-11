@@ -158,12 +158,12 @@ In your region's OpenSim.ini:
 
 ### Customizing Authorization Logic  
   
- To implement real authorization, you would need to:  
+To implement real authorization, you would need to:  
   
- - [ ] Extend the AuthorizationService class to add your authorization logic  
- - [ ] Connect to a database to store user permissions/bans  
- - [ ] Implement region-specific rules based on your needs  
- - [ ] Add admin commands for managing authorization  
+- [ ] Extend the AuthorizationService class to add your authorization logic  
+- [ ] Connect to a database to store user permissions/bans  
+- [ ] Implement region-specific rules based on your needs  
+- [ ] Add admin commands for managing authorization  
   
 ## Why It's Not Enabled by Default  
   
@@ -173,8 +173,8 @@ The authorization service isn't enabled in default Robust configurations because
 - It adds complexity and a potential point of failure  
 - Region-level authorization might be sufficient for many use cases  
   
- So while the infrastructure exists, you need to explicitly enable and configure it, 
- and likely customize the authorization logic for your specific needs.
+So while the infrastructure exists, you need to explicitly enable and configure it, 
+and likely customize the authorization logic for your specific needs.
 
 
 
