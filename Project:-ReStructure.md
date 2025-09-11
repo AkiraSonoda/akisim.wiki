@@ -99,7 +99,7 @@ Or for ubODE Physics:
 
 ## Service Connectors (Remote)
 - [x] [[RemoteAgentPreferencesServicesConnector]]
-- [ ] RemoteAuthenticationServicesConnector / Mono.Addins removed
+- [x] [[RemoteAuthenticationServicesConnector]]
 - [ ] [[RemoteAuthorizationServicesConnector]] / Mono.Addins removed
 - [ ] RemoteAvatarServicesConnector / Mono.Addins removed
 - [ ] RemoteGridUserServicesConnector / Mono.Addins removed
