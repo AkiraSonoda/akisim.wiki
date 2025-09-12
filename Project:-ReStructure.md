@@ -106,7 +106,7 @@ Or for ubODE Physics:
 - [x] [[RemoteLandServicesConnector]]
 - [x] [[RemoteMuteListServicesConnector]]
 - [x] [[RemotePresenceServicesConnector]]
-- [ ] RemoteSimulationConnectorModule / Mono.Addins removed
+- [x] [[RemoteSimulationConnectorModule]]
 - [ ] RemoteUserAccountServicesConnector / Mono.Addins removed
 - [ ] RemoteXInventoryServicesConnector /Mono.Addins removed
 
