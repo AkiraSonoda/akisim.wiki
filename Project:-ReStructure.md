@@ -100,8 +100,8 @@ Or for ubODE Physics:
 ## Service Connectors (Remote)
 - [x] [[RemoteAgentPreferencesServicesConnector]]
 - [x] [[RemoteAuthenticationServicesConnector]]
-- [ ] [[RemoteAuthorizationServicesConnector]] / Mono.Addins removed
-- [ ] RemoteAvatarServicesConnector / Mono.Addins removed
+- [x] [[RemoteAuthorizationServicesConnector]] / Mono.Addins removed
+- [x] [[RemoteAvatarServicesConnector]] / Mono.Addins removed
 - [ ] RemoteGridUserServicesConnector / Mono.Addins removed
 - [ ] RemoteLandServicesConnector / Mono.Addins removed
 - [ ] RemoteMuteListServicesConnector / Mono.Addins removed
