@@ -108,7 +108,7 @@ Or for ubODE Physics:
 - [x] [[RemotePresenceServicesConnector]]
 - [x] [[RemoteSimulationConnectorModule]]
 - [x] [[RemoteUserAccountServicesConnector]]
-- [ ] RemoteXInventoryServicesConnector /Mono.Addins removed
+- [x] [[RemoteXInventoryServicesConnector]] 
 
 ## Service In-Connectors
 - [ ] AssetServiceInConnectorModule
