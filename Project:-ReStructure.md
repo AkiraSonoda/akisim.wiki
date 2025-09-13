@@ -43,6 +43,11 @@ WiP Sim starts, but login ends in a cloud and Land Texture is not drawn
 - [x] LocalUserAccountServicesConnector
 - [x] LocalUserProfilesServicesConnector
 - [x] AssetServiceInConnectorModule (only required for standalone setups)
+- [x] AuthenticationServiceInConnectorModule (only required for standalone setups)
+- [x] GridInfoServiceInConnectorModule (only required for standalone setups)
+- [x] HypergridServiceInConnectorModule (only required for standalone setups)
+- [x] InventoryServiceInConnectorModule (only required for standalone setups)
+- [x] MapImageServiceInConnectorModule (only required for standalone setups)
 
 
 # Modules in Akisim (still incomplete probably)
@@ -112,12 +117,7 @@ Or for ubODE Physics:
 - [x] [[RemoteXInventoryServicesConnector]] 
 
 ## Service In-Connectors
-- [ ] AuthenticationServiceInConnectorModule
-- [ ] GridInfoServiceInConnectorModule
-- [ ] HypergridServiceInConnectorModule
-- [ ] InventoryServiceInConnectorModule
 - [ ] LandServiceInConnectorModule
-- [ ] MapImageServiceInConnectorModule
 - [ ] NeighbourServiceInConnectorModule
 - [ ] SimulationServiceInConnectorModule
 
