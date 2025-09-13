@@ -119,7 +119,7 @@ Or for ubODE Physics:
 ## Service In-Connectors
 - [x] [[LandServiceInConnectorModule]]
 - [x] [[NeighbourServiceInConnectorModule]]
-- [ ] SimulationServiceInConnectorModule
+- [x] [[SimulationServiceInConnectorModule]]
 
 ## Asset & Inventory Management
 - [ ] ArchiverModule
