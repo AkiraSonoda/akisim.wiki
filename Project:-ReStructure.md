@@ -117,7 +117,7 @@ Or for ubODE Physics:
 - [x] [[RemoteXInventoryServicesConnector]] 
 
 ## Service In-Connectors
-- [ ] LandServiceInConnectorModule
+- [x] [[LandServiceInConnectorModule]]
 - [ ] NeighbourServiceInConnectorModule
 - [ ] SimulationServiceInConnectorModule
 
