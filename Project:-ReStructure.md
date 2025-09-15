@@ -122,7 +122,7 @@ Or for ubODE Physics:
 - [x] [[SimulationServiceInConnectorModule]]
 
 ## Asset & Inventory Management
-- [ ] ArchiverModule
+- [x] [[ArchiverModule]]
 - [ ] InventoryArchiverModule
 - [ ] InventoryTransferModule
 - [ ] LibraryModule
