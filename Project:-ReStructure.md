@@ -123,7 +123,7 @@ Or for ubODE Physics:
 
 ## Asset & Inventory Management
 - [x] [[ArchiverModule]]
-- [ ] InventoryArchiverModule
+- [x] [[InventoryArchiverModule]]
 - [ ] InventoryTransferModule
 - [ ] LibraryModule
 - [ ] FlotsamAssetCache
