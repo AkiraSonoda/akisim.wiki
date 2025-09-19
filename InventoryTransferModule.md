@@ -225,8 +225,8 @@ InventoryTransferModule = false
 
 ### See Also
 
-- [InventoryArchiverModule.md](InventoryArchiverModule.md)
-- [LibraryModule.md](LibraryModule.md)
+- [[InventoryArchiverModule]]
+- [[LibraryModule]]
 - OpenSim Instant Message Documentation
 - Second Life Protocol Specification
 
