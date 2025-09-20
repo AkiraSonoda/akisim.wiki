@@ -126,7 +126,7 @@ Or for ubODE Physics:
 - [x] [[InventoryArchiverModule]]
 - [x] [[InventoryTransferModule]]
 - [x] [[LibraryModule]]
-- [ ] FlotsamAssetCache
+- [x] [[FlotsamAssetCache]]
 - [ ] RegionAssetConnector
 - [ ] AssetInfoModule
 - [ ] FetchInventory2Module
