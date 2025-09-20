@@ -376,6 +376,6 @@ CacheDirectory = assetcache
 # Web Links:
 
 # Tags ( links ):
-[[AI Art]]
+[[AkiSim]]
 
 # Status:
