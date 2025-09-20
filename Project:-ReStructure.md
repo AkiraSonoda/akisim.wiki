@@ -128,109 +128,109 @@ Or for ubODE Physics:
 - [x] [[LibraryModule]]
 - [x] [[FlotsamAssetCache]]
 - [x] [[RegionAssetConnector]]
-- [ ] AssetInfoModule
-- [ ] FetchInventory2Module
-- [ ] HGInventoryBroker
+- [ ] [[AssetInfoModule]]
+- [ ] [[FetchInventory2Module]]
+- [ ] [[HGInventoryBroker]]
 
 ## Content & Media
-- [ ] DynamicTextureModule
-- [ ] MaterialsModule
-- [ ] MoapModule
-- [ ] LoadImageURLModule
-- [ ] VectorRenderModule
-- [ ] Warp3DImageModule
-- [ ] J2KDecoderModule
-- [ ] J2KDecoderCommandModule
+- [ ] [[DynamicTextureModule]]
+- [ ] [[MaterialsModule]]
+- [ ] [[MoapModule]]
+- [ ] [[LoadImageURLModule]]
+- [ ] [[VectorRenderModule]]
+- [ ] [[Warp3DImageModule]]
+- [ ] [[J2KDecoderModule]]
+- [ ] [[J2KDecoderCommandModule]]
 
 ## Scripting & Automation
-- [ ] YEngine
-- [ ] ScriptModuleCommsModule
-- [ ] WorldCommModule
-- [ ] HttpRequestModule
-- [ ] JsonStoreModule
-- [ ] JsonStoreCommandsModule
-- [ ] JsonStoreScriptModule
-- [ ] XMLRPCModule
-- [ ] XmlRpcRouter
-- [ ] XmlRpcGridRouter
+- [ ] [[YEngine]]
+- [ ] [[ScriptModuleCommsModule]]
+- [ ] [[WorldCommModule]]
+- [ ] [[HttpRequestModule]]
+- [ ] [[JsonStoreModule]]
+- [ ] [[JsonStoreCommandsModule]]
+- [ ] [[JsonStoreScriptModule]]
+- [ ] [[XMLRPCModule]]
+- [ ] [[XmlRpcRouter]]
+- [ ] [[XmlRpcGridRouter]]
 
 ## Land & Environment Management
-- [ ] TerrainModule
-- [ ] VegetationModule
-- [ ] TreePopulatorModule
-- [ ] WindModule
-- [ ] EnvironmentModule
-- [ ] DefaultDwellModule
+- [ ] [[TerrainModule]]
+- [ ] [[VegetationModule]]
+- [ ] [[TreePopulatorModule]]
+- [ ] [[WindModule]]
+- [ ] [[EnvironmentModule]]
+- [ ] [[DefaultDwellModule]]
 
 ## Economy & Commerce
-- [ ] BuySellModule
-- [ ] SampleMoneyModule
+- [ ] [[BuySellModule]]
+- [ ] [[SampleMoneyModule]]
 
 ## Administrative & Commands
-- [ ] AccessModule
-- [ ] GodsModule
-- [ ] GodNamesModule
-- [ ] ObjectCommandsModule
-- [ ] RegionCommandsModule
-- [ ] SceneCommandsModule
-- [ ] AnimationsCommandModule (duplicate entries)
-- [ ] RestartModule
+- [ ] [[AccessModule]]
+- [ ] [[GodsModule]]
+- [ ] [[GodNamesModule]]
+- [ ] [[ObjectCommandsModule]]
+- [ ] [[RegionCommandsModule]]
+- [ ] [[SceneCommandsModule]]
+- [ ] [[AnimationsCommandModule]] (duplicate entries)
+- [ ] [[RestartModule]]
 
 ## Monitoring & Statistics
-- [ ] MonitorModule
-- [ ] EtcdMonitoringModule
-- [x] WebStatsModule also called ViewerStatsModule / Mono.Addins removed
-- [x] DataSnapshotManager also called External Data Generator / Mono.Addins removed
-- [ ] RegionReadyModule
-- [ ] ServerReleaseNotesModule
+- [ ] [[MonitorModule]]
+- [ ] [[EtcdMonitoringModule]]
+- [x] [[WebStatsModule]] also called ViewerStatsModule / Mono.Addins removed
+- [x] [[DataSnapshotManager]] also called External Data Generator / Mono.Addins removed
+- [ ] [[RegionReadyModule]]
+- [ ] [[ServerReleaseNotesModule]]
 
 ## Map & Navigation
-- [ ] MapImageModule
-- [ ] MapImageServiceModule
-- [ ] MapSearchModule
-- [ ] BasicSearchModule
+- [ ] [[MapImageModule]]
+- [ ] [[MapImageServiceModule]]
+- [ ] [[MapSearchModule]]
+- [ ] [[BasicSearchModule]]
 
 ## Security & Access Control
-- [ ] IPBanModule
-- [ ] PrimLimitsModule
+- [ ] [[IPBanModule]]
+- [ ] [[PrimLimitsModule]]
 
 ## Grid & Hypergrid
-- [ ] RegionGridServicesConnector
-- [ ] GridServiceThrottleModule
-- [ ] NeighbourServicesOutConnector
+- [ ] [[RegionGridServicesConnector]]
+- [ ] [[GridServiceThrottleModule]]
+- [ ] [[NeighbourServicesOutConnector]]
 
 ## Special Features
-- [ ] NPCModule
-- [ ] ConciergeModule
-- [ ] CombatModule
-- [ ] WorldViewModule
-- [ ] CameraOnlyMode
+- [ ] [[NPCModule]]
+- [ ] [[ConciergeModule]]
+- [ ] [[CombatModule]]
+- [ ] [[WorldViewModule]]
+- [ ] [[CameraOnlyMode]]
 
 ## Development & Examples
-- [ ] DAExampleModule
-- [ ] DOExampleModule
+- [ ] [[DAExampleModule]]
+- [ ] [[DOExampleModule]]
 
 ## UI & Interface
-- [ ] DynamicFloater
-- [ ] DynamicMenu
-- [ ] SpecialUI
-- [ ] UrlModule
-- [ ] UploadBakedTextureModule
+- [ ] [[DynamicFloater]]
+- [ ] [[DynamicMenu]]
+- [ ] [[SpecialUI]]
+- [ ] [[UrlModule]]
+- [ ] [[UploadBakedTextureModule
 - [x] [[UploadObjectAssetModule]]
 - [x] [[ObjectAddModule]]  
 
 ## Miscellaneous
-- [ ] AutoBackupModule
-- [ ] SerialiserModule
-- [ ] WebSocketEchoModule
-- [ ] XBakes.Module
-- [ ] XCallingCard
-- [ ] EstateModule
-- [x] EstateManagementModule
+- [ ] [[AutoBackupModule]]
+- [ ] [[SerialiserModule]]
+- [ ] [[WebSocketEchoModule]]
+- [ ] [[XBakes.Module]]
+- [ ] [[XCallingCard]]
+- [ ] [[EstateModule]]
+- [x] [[EstateManagementModule]]
 - [x] [[EstateAcessCapModule]]
 - [x] [[EstateChangeInfoCapModule]]
-- [ ] OfflineIMConnectorModule
-- [ ] LindenUDPInfoModule
+- [ ] [[OfflineIMConnectorModule]]
+- [ ] [[LindenUDPInfoModule]]
 - [x] [[BetaGridLikeMoneyModule]]
 
 ## Connectors
