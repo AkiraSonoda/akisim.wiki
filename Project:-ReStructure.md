@@ -215,7 +215,7 @@ Or for ubODE Physics:
 - [x] [[DynamicMenu]]
 - [x] [[SpecialUI]]
 - [x] [[UrlModule]]
-- [x] [[UploadBakedTextureModule
+- [x] [[UploadBakedTextureModule]]
 - [x] [[UploadObjectAssetModule]]
 - [x] [[ObjectAddModule]]  
 
