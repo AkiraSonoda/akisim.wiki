@@ -48,6 +48,7 @@ WiP Sim starts, but login ends in a cloud and Land Texture is not drawn
 - [x] HypergridServiceInConnectorModule (only required for standalone setups)
 - [x] InventoryServiceInConnectorModule (only required for standalone setups)
 - [x] MapImageServiceInConnectorModule (only required for standalone setups)
+- [x] XmlRpcRouter (only required for standalone setups)
 
 
 # Modules in Akisim (still incomplete probably)
@@ -151,7 +152,6 @@ Or for ubODE Physics:
 - [x] [[JsonStoreCommandsModule]]
 - [x] [[JsonStoreScriptModule]]
 - [x] [[XMLRPCModule]]
-- [x] [[XmlRpcRouter]]
 - [x] [[XmlRpcGridRouter]]
 
 ## Land & Environment Management
