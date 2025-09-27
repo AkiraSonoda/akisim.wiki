@@ -1,9 +1,3 @@
----
-title:     [WebStatsModule]
-aliases:
-created:   2025-09-27 23:29
-tags:
----
 # WebStatsModule (ViewerStatsModule)
 
 ## Overview
