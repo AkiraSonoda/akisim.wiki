@@ -1,509 +1,476 @@
-# GodsModule Technical Documentation
+---
+title:     [GodNamesModule]
+aliases:
+created:   2025-09-27 21:19
+tags:
+---
+# GodNamesModule Technical Documentation
 
 ## Overview
 
-The **GodsModule** is a core OpenSimulator module that provides god powers and administrative control functionality for virtual worlds. It implements user kicking, freezing/unfreezing, god power management, and cross-region administrative actions. The module is essential for grid administration, user moderation, and maintaining order in virtual environments.
+The **GodNamesModule** is an optional OpenSimulator module that provides viewer support for displaying special god names and identifiers. It integrates with viewer features to highlight god users with distinctive name displays, helping users identify administrators and staff members in virtual worlds. The module is essential for grid administration visibility and user community management.
 
 ## Architecture and Interfaces
 
 ### Core Interfaces
-- **INonSharedRegionModule**: Per-region instance module lifecycle
-- **IGodsModule**: God-specific functionality interface for external access
+- **ISharedRegionModule**: Shared across regions module lifecycle
+- **SimulatorFeatures Integration**: Provides god name data to viewer features
 
 ### Key Components
-- **God Powers Management**: Handle requests for god-like abilities
-- **User Moderation**: Kick, freeze, and unfreeze user functionality
-- **Cross-Region Actions**: Handle administrative actions across grid regions
-- **God Level Hierarchy**: Enforce god level restrictions and permissions
-- **CAPS Integration**: Handle viewer capabilities for god functions
+- **God Name Lists**: Configure full names and surnames for god identification
+- **Viewer Integration**: Simulator features support for viewer god name display
+- **Configuration Management**: Flexible configuration of god name patterns
+- **Feature Broadcasting**: Automatic god name data distribution to connected viewers
 
-## God Powers System
+## God Name System
 
-### God Level Hierarchy
-The module implements a hierarchical god level system:
-- **Regular Users**: Level 0 (no god powers)
-- **Regional Gods**: Levels 1-199 (region-specific powers)
-- **Grid Gods**: Levels 200+ (grid-wide powers)
-- **Super Grid Gods**: Level 240+ (maximum authority)
+### Name Recognition Types
 
-### Power Management
-```csharp
-public void RequestGodlikePowers(UUID agentID, UUID sessionID, UUID token, bool godLike)
-{
-    ScenePresence sp = m_scene.GetScenePresence(agentID);
-    if(sp == null || sp.IsDeleted || sp.IsNPC)
-        return;
+#### Full Names
+Complete names that identify god users:
+- **Exact Matches**: Full "Firstname Lastname" combinations
+- **Administrative Accounts**: Special service account names
+- **Staff Identifiers**: Grid staff and support personnel names
+- **System Accounts**: Automated system and bot account names
 
-    if (sessionID != sp.ControllingClient.SessionId)
-        return;
+#### Surnames (Last Names)
+Last name patterns that identify god users:
+- **Family Names**: Administrative family surnames
+- **Organization Names**: Grid organization identifiers
+- **Role-Based Names**: Names indicating administrative roles
+- **Special Suffixes**: Distinctive surname patterns for gods
 
-    sp.GrantGodlikePowers(token, godLike);
+### Configuration System
 
-    if (godLike && !sp.IsViewerUIGod && m_dialogModule != null)
-       m_dialogModule.SendAlertToUser(agentID, "Request for god powers denied");
-}
+#### Module Enablement
+```ini
+[GodNames]
+; Enable GodNamesModule for viewer god name display
+Enabled = true
 ```
 
-### God Authority Validation
-- **Session Validation**: Verify correct session ID for god power requests
-- **Presence Checks**: Ensure requesting user is valid and present
-- **UI God Status**: Check viewer UI god status for power grants
-- **Token Authentication**: Validate god power tokens for security
+#### God Name Configuration
+```ini
+[GodNames]
+Enabled = true
 
-## User Moderation Features
+; Full names for god identification (comma-separated)
+FullNames = "Grid Administrator, System Manager, Support Staff"
 
-### Kick Functionality
-
-#### Standard User Kick
-```csharp
-public void KickUser(UUID godID, UUID agentID, uint kickflags, string reason)
-{
-    // Validate god permissions
-    if(!m_scene.Permissions.IsGod(godID))
-        return;
-
-    // Check god level hierarchy
-    int godlevel = 200;
-    ScenePresence god = m_scene.GetScenePresence(godID);
-    if(god != null && god.GodController.GodLevel > godlevel)
-        godlevel = god.GodController.GodLevel;
-
-    // Execute kick based on flags
-    doKickmodes(godID, sp, kickflags, reason);
-}
+; Surnames for god identification (comma-separated)
+Surnames = "Linden, Admin, Staff, Manager, Support"
 ```
 
-#### Kick Modes
-- **Kick (Flag 0)**: Forcibly disconnect user from region/grid
-- **Freeze (Flag 1)**: Disable user movement and display reason
-- **Unfreeze (Flag 2)**: Restore user movement and display reason
-
-#### Mass Actions
+#### Configuration Processing
 ```csharp
-if(agentID == ALL_AGENTS)
+public void Initialise(IConfigSource config)
 {
-    m_scene.ForEachRootScenePresence(delegate(ScenePresence p)
+    IConfig moduleConfig = config.Configs["GodNames"];
+
+    if (moduleConfig == null) {
+        return;
+    }
+
+    if (!moduleConfig.GetBoolean("Enabled", false)) {
+        m_log.Info("[GODNAMES]: Addon is disabled");
+        return;
+    }
+
+    m_enabled = true;
+    string conf_str = moduleConfig.GetString("FullNames", String.Empty);
+    if (conf_str != String.Empty)
     {
-        if (p.UUID != godID)
-        {
-            if(godlevel > p.GodController.GodLevel)
-                doKickmodes(godID, p, kickflags, reason);
-        }
-    });
-}
-```
-
-### Cross-Region Actions
-
-#### Grid-Wide Kicks
-```csharp
-public void GridKickUser(UUID agentID, string reason)
-{
-    int godlevel = 240; // grid god default
-
-    // Handle non-local users via instant message
-    if (sp == null || sp.IsChildAgent)
-    {
-        IMessageTransferModule transferModule =
-                m_scene.RequestModuleInterface<IMessageTransferModule>();
-        if (transferModule != null)
-        {
-            transferModule.SendInstantMessage(new GridInstantMessage(
-                    m_scene, Constants.servicesGodAgentID, "GRID", agentID, (byte)250, false,
-                    reason, UUID.Zero, true, new Vector3(), new byte[] {0}, true),
-                    delegate(bool success) {} );
+        foreach (string strl in conf_str.Split(',')) {
+            string strlan = strl.Trim(" \t".ToCharArray());
+            m_log.DebugFormat("[GODNAMES]: Adding {0} as a God name", strlan);
+            m_fullNames.Add(strlan);
         }
     }
 }
 ```
 
-#### Non-Local User Handling
-- **Message Transfer**: Use instant messaging for cross-region actions
-- **Grid Authority**: Special handling for grid-level administrative actions
-- **Service God Agent**: Use dedicated service agent ID for grid operations
-- **Fallback Mechanisms**: Graceful handling when users are not locally present
+## Viewer Integration
 
-## CAPS Integration
+### Simulator Features Interface
 
-### UntrustedSimulatorMessage Handler
+#### Feature Registration
 ```csharp
-private void HandleUntrustedSimulatorMessage(IOSHttpRequest request, IOSHttpResponse response)
+public virtual void RegionLoaded(Scene scene)
 {
-    OSDMap osd = (OSDMap)OSDParser.DeserializeLLSDXml(request.InputStream);
-    string message = osd["message"].AsString();
-
-    if (message == "GodKickUser")
-    {
-        OSDMap body = (OSDMap)osd["body"];
-        OSDArray userInfo = (OSDArray)body["UserInfo"];
-        OSDMap userData = (OSDMap)userInfo[0];
-
-        UUID agentID = userData["AgentID"].AsUUID();
-        UUID godID = userData["GodID"].AsUUID();
-        UUID godSessionID = userData["GodSessionID"].AsUUID();
-        uint kickFlags = userData["KickFlags"].AsUInteger();
-        string reason = userData["Reason"].AsString();
-
-        // Validate god authority and execute kick
-        ScenePresence god = m_scene.GetScenePresence(godID);
-        if (god == null || god.ControllingClient.SessionId != godSessionID)
-        {
-            response.StatusCode = (int)HttpStatusCode.Unauthorized;
-            return;
-        }
-
-        KickUser(godID, agentID, kickFlags, reason);
-    }
-}
-```
-
-### Security Features
-- **Session Validation**: Verify god session IDs for CAPS requests
-- **Authority Checking**: Validate god permissions before executing actions
-- **Request Authentication**: Ensure requests come from authorized sources
-- **Error Responses**: Proper HTTP status codes for invalid requests
-
-## Client Integration
-
-### Event Subscription
-```csharp
-public void SubscribeToClientEvents(IClientAPI client)
-{
-    client.OnGodKickUser += KickUser;
-    client.OnRequestGodlikePowers += RequestGodlikePowers;
-}
-```
-
-### Client Events
-- **OnGodKickUser**: Handle viewer-initiated kick requests
-- **OnRequestGodlikePowers**: Process god power activation requests
-- **Session Management**: Automatic subscription for new clients
-
-### Viewer Integration
-- **God Panel Support**: Interface with viewer god control panels
-- **Status Updates**: Provide feedback for administrative actions
-- **Permission Feedback**: Notify users of denied god power requests
-- **Action Confirmation**: Confirm successful kicks, freezes, and unfreezes
-
-## Instant Messaging Integration
-
-### Cross-Region Communication
-```csharp
-private void OnIncomingInstantMessage(GridInstantMessage msg)
-{
-    if (msg.dialog == (uint)250) // Nonlocal kick
-    {
-        UUID agentID = new UUID(msg.toAgentID);
-        string reason = msg.message;
-        UUID godID = new UUID(msg.fromAgentID);
-        uint kickMode = (uint)msg.binaryBucket[0];
-
-        if(godID == Constants.servicesGodAgentID)
-            GridKickUser(agentID, reason);
-        else
-            KickUser(godID, agentID, kickMode, reason);
-    }
-}
-```
-
-### Message Types
-- **Dialog 250**: Nonlocal kick messages for cross-region actions
-- **Grid Messages**: Special handling for grid service messages
-- **Binary Data**: Kick mode flags transmitted in binary bucket
-- **Authentication**: Validate message sources and authority
-
-## Security and Authority
-
-### Permission Validation
-```csharp
-if(!m_scene.Permissions.IsGod(godID))
-    return;
-
-if (godlevel <= sp.GodController.GodLevel) // no god wars
-{
-    if(m_dialogModule != null)
-        m_dialogModule.SendAlertToUser(sp.UUID,
-            "Kick from " + godID.ToString() + " ignored, kick reason: " + reason);
-    return;
-}
-```
-
-### God War Prevention
-- **Level Hierarchy**: Higher level gods can override lower level gods
-- **Peer Protection**: Gods of equal level cannot kick each other
-- **Self-Protection**: Gods cannot perform actions on themselves
-- **Authority Validation**: Verify god status before allowing actions
-
-### Session Security
-- **Session Matching**: Verify session IDs match for all god actions
-- **Token Validation**: Authenticate god power tokens
-- **Capability Security**: Secure CAPS handler with proper validation
-- **Cross-Region Authentication**: Validate authority for remote actions
-
-## NPC Handling
-
-### NPC-Specific Actions
-```csharp
-if (sp.IsNPC)
-{
-    INPCModule npcmodule = sp.Scene.RequestModuleInterface<INPCModule>();
-    if (npcmodule != null)
-    {
-        npcmodule.DeleteNPC(sp.UUID, sp.Scene);
+    if (!m_enabled)
         return;
+
+    ISimulatorFeaturesModule featuresModule = scene.RequestModuleInterface<ISimulatorFeaturesModule>();
+
+    if (featuresModule != null)
+        featuresModule.OnSimulatorFeaturesRequest += OnSimulatorFeaturesRequest;
+}
+```
+
+#### Feature Data Provision
+```csharp
+private void OnSimulatorFeaturesRequest(UUID agentID, ref OSDMap features)
+{
+    OSD namesmap = new OSDMap();
+    if (features.ContainsKey("god_names"))
+        namesmap = features["god_names"];
+    else
+        features["god_names"] = namesmap;
+
+    OSDArray fnames = new OSDArray();
+    foreach (string name in m_fullNames) {
+        fnames.Add(name);
+    }
+    ((OSDMap)namesmap)["full_names"] = fnames;
+
+    OSDArray lnames = new OSDArray();
+    foreach (string name in m_lastNames) {
+        lnames.Add(name);
+    }
+    ((OSDMap)namesmap)["last_names"] = lnames;
+}
+```
+
+### Data Format
+
+#### God Names Feature Structure
+```json
+{
+    "god_names": {
+        "full_names": [
+            "Grid Administrator",
+            "System Manager",
+            "Support Staff"
+        ],
+        "last_names": [
+            "Linden",
+            "Admin",
+            "Staff",
+            "Manager"
+        ]
     }
 }
 ```
 
-### Special Considerations
-- **NPC Detection**: Identify and handle NPCs differently from users
-- **NPC Deletion**: Use NPC module for proper NPC removal
-- **Module Integration**: Coordinate with NPC management systems
-- **Graceful Fallback**: Handle cases where NPC module is unavailable
+#### OSD Data Types
+- **OSDMap**: Container for god names feature data
+- **OSDArray**: Lists of full names and surnames
+- **String Values**: Individual name entries for viewer processing
 
-## Error Handling and Validation
+## Name Matching Logic
 
-### Input Validation
+### Full Name Matching
 ```csharp
-ScenePresence sp = m_scene.GetScenePresence(agentID);
-if(sp == null || sp.IsDeleted || sp.IsNPC)
-    return;
-
-if (sessionID != sp.ControllingClient.SessionId)
-    return;
+// Example viewer-side logic (conceptual)
+bool IsGodFullName(string fullName)
+{
+    foreach (string godName in godNamesFeature["full_names"])
+    {
+        if (fullName.Equals(godName, StringComparison.InvariantCultureIgnoreCase))
+            return true;
+    }
+    return false;
+}
 ```
 
-### Safety Checks
-- **Presence Validation**: Ensure target users exist and are valid
-- **Deletion Checks**: Prevent actions on deleted scene presences
-- **Child Agent Filtering**: Handle child agents appropriately
-- **Session Verification**: Validate all session-based operations
+### Surname Matching
+```csharp
+// Example viewer-side logic (conceptual)
+bool IsGodSurname(string lastName)
+{
+    foreach (string godSurname in godNamesFeature["last_names"])
+    {
+        if (lastName.Equals(godSurname, StringComparison.InvariantCultureIgnoreCase))
+            return true;
+    }
+    return false;
+}
+```
 
-### Error Recovery
-- **Graceful Degradation**: Continue operation when optional modules unavailable
-- **Dialog Fallbacks**: Handle missing dialog module gracefully
-- **Network Resilience**: Recover from cross-region communication failures
-- **Authority Fallbacks**: Provide clear feedback for unauthorized actions
+### Viewer Display Enhancement
+- **Name Highlighting**: Special colors or formatting for god names
+- **Icon Display**: Administrative badges or symbols next to names
+- **Tooltip Information**: Additional context for god users
+- **UI Differentiation**: Distinctive appearance in user lists and chat
+
+## Administrative Use Cases
+
+### Grid Management
+- **Staff Identification**: Clearly identify grid administrators and staff
+- **Support Recognition**: Help users identify official support personnel
+- **Authority Display**: Visual indication of administrative authority
+- **Trust Building**: Build user confidence through clear staff identification
+
+### Community Management
+- **Moderation Visibility**: Make moderators easily identifiable
+- **Event Management**: Identify event organizers and coordinators
+- **Help Desk**: Clear identification of help desk personnel
+- **Official Communications**: Distinguish official announcements
+
+### Security Benefits
+- **Impersonation Prevention**: Help users identify legitimate administrators
+- **Social Engineering Protection**: Reduce risks from fake authority figures
+- **Trust Verification**: Enable users to verify administrative claims
+- **Fraud Reduction**: Minimize social manipulation through false authority
+
+## Configuration Examples
+
+### Basic Grid Setup
+```ini
+[GodNames]
+Enabled = true
+FullNames = "Grid Manager, System Admin"
+Surnames = "Admin, Staff"
+```
+
+### Large Grid Configuration
+```ini
+[GodNames]
+Enabled = true
+FullNames = "Grid Administrator, Head of Support, Community Manager, Event Coordinator, Technical Support"
+Surnames = "Linden, Admin, Staff, Support, Manager, Coordinator, Developer, Moderator"
+```
+
+### Role-Based Configuration
+```ini
+[GodNames]
+Enabled = true
+FullNames = "Estate Manager, Region Owner, Grid Owner"
+Surnames = "Owner, Manager, Admin, Developer, Support, Moderator, Coordinator"
+```
 
 ## Performance Considerations
 
 ### Efficient Operations
-- **Direct Scene Access**: Minimize overhead with direct scene operations
-- **Cached God Levels**: Use cached god level information when available
-- **Batch Processing**: Support mass actions with efficient iteration
-- **Minimal Allocations**: Reuse objects and minimize memory allocations
+- **Static Data**: God names loaded once during initialization
+- **Memory Caching**: Names stored in memory for fast access
+- **Event-Driven**: Only processes data when requested by viewers
+- **Minimal Overhead**: Lightweight feature data transmission
 
 ### Scalability Features
-- **Per-Region Instances**: Independent module instances per region
-- **Cross-Region Messaging**: Efficient grid-wide action propagation
-- **Event-Driven Architecture**: Responsive to client and system events
-- **Resource Management**: Minimal resource usage for administrative functions
+- **Shared Module**: Single instance serves all regions efficiently
+- **On-Demand Delivery**: Feature data sent only when requested
+- **Configurable Lists**: Flexible name list management
+- **Low Bandwidth**: Minimal network overhead for feature data
 
 ### Optimization Strategies
-- **Early Returns**: Quick validation and early returns for invalid operations
-- **Level Caching**: Cache god levels to avoid repeated lookups
-- **Message Batching**: Efficient cross-region message handling
-- **Connection Reuse**: Leverage existing connections for administrative actions
+- **List Trimming**: Automatic whitespace trimming for clean data
+- **Lazy Loading**: Feature data prepared only when needed
+- **Efficient Formats**: Optimized OSD data structures for transmission
+- **Cache-Friendly**: Static configuration data ideal for caching
 
 ## Module Lifecycle
 
 ### Initialization
 ```csharp
-public void Initialise(IConfigSource source)
-{
-    // No specific configuration required
-}
+public void Initialise(IConfigSource config)
 ```
-- **No Configuration**: Module requires no external configuration
-- **Always Active**: Module initializes automatically as core functionality
+- **Configuration Loading**: Read [GodNames] section from configuration
+- **Name List Processing**: Parse and store full names and surnames
+- **Enable/Disable Logic**: Set module enabled state based on configuration
+- **Debug Logging**: Log all configured god names for verification
 
 ### Region Integration
 ```csharp
-public void AddRegion(Scene scene)
-{
-    m_scene = scene;
-    m_scene.RegisterModuleInterface<IGodsModule>(this);
-    m_scene.EventManager.OnNewClient += SubscribeToClientEvents;
-    m_scene.EventManager.OnRegisterCaps += OnRegisterCaps;
-    scene.EventManager.OnIncomingInstantMessage += OnIncomingInstantMessage;
-}
+public void AddRegion(Scene scene) { /*no op*/ }
+public void RegionLoaded(Scene scene)
 ```
+- **Feature Module Access**: Request ISimulatorFeaturesModule interface
+- **Event Registration**: Subscribe to OnSimulatorFeaturesRequest events
+- **Service Availability**: Make god name data available to viewers
+- **Conditional Loading**: Only activate if module is enabled
 
-### Event Registration
-- **Client Events**: Subscribe to new client connections
-- **CAPS Registration**: Register capabilities for god functions
-- **Message Handling**: Listen for cross-region instant messages
-- **Interface Registration**: Make IGodsModule available to other modules
+### Event Handling
+- **Feature Requests**: Respond to viewer simulator features requests
+- **Data Provision**: Supply god names data in proper OSD format
+- **Dynamic Updates**: Handle multiple feature requests efficiently
+- **Error Handling**: Graceful handling of missing feature modules
 
 ### Cleanup
 ```csharp
-public void RemoveRegion(Scene scene)
-{
-    m_scene.UnregisterModuleInterface<IGodsModule>(this);
-    m_scene.EventManager.OnNewClient -= SubscribeToClientEvents;
-    m_scene = null;
+public void Close() { /*no op*/ }
+```
+- **Minimal Cleanup**: Module uses static data with automatic cleanup
+- **Event Unsubscription**: Automatic cleanup through scene lifecycle
+- **Memory Management**: Static lists cleaned up with module disposal
+
+## Security Considerations
+
+### Configuration Security
+- **Admin-Only Config**: God names configuration requires server access
+- **Validation**: Input validation and sanitization for name entries
+- **Case Sensitivity**: Consistent case handling for name matching
+- **Update Control**: Changes require server restart for security
+
+### Data Integrity
+- **Read-Only Operation**: Module only reads configuration data
+- **Static Data**: God names cannot be modified at runtime
+- **Transmission Security**: Feature data sent through secure viewer channels
+- **Access Control**: Only authenticated viewers receive feature data
+
+### Privacy Protection
+- **Public Information**: God names are intentionally public data
+- **No Personal Data**: Module doesn't expose personal information
+- **Administrative Transparency**: Promotes transparency in administration
+- **User Awareness**: Helps users identify legitimate authority figures
+
+## Error Handling and Validation
+
+### Configuration Validation
+```csharp
+if (moduleConfig == null) {
+    return;
+}
+
+if (!moduleConfig.GetBoolean("Enabled", false)) {
+    m_log.Info("[GODNAMES]: Addon is disabled");
+    return;
 }
 ```
 
-## API Interface
-
-### IGodsModule Methods
-
-#### KickUser
+### Input Processing
 ```csharp
-public void KickUser(UUID godID, UUID agentID, uint kickflags, string reason)
+string strlan = strl.Trim(" \t".ToCharArray());
+if (!string.IsNullOrEmpty(strlan))
+{
+    m_log.DebugFormat("[GODNAMES]: Adding {0} as a God name", strlan);
+    m_fullNames.Add(strlan);
+}
 ```
-- **Purpose**: Kick, freeze, or unfreeze a user
-- **Parameters**: God ID, target agent, kick flags, reason message
-- **Authority**: Validates god permissions and level hierarchy
-- **Scope**: Can handle local and cross-region actions
 
-#### GridKickUser
-```csharp
-public void GridKickUser(UUID agentID, string reason)
-```
-- **Purpose**: Grid-level user kick with maximum authority
-- **Parameters**: Target agent ID, reason message
-- **Authority**: Grid god level (240+) permissions
-- **Scope**: Grid-wide action affecting all regions
-
-#### RequestGodlikePowers
-```csharp
-public void RequestGodlikePowers(UUID agentID, UUID sessionID, UUID token, bool godLike)
-```
-- **Purpose**: Grant or revoke god powers for a user
-- **Parameters**: Agent ID, session ID, authentication token, power state
-- **Validation**: Session verification and token authentication
-- **Feedback**: Provides user notification for denied requests
+### Safe Operation
+- **Null Checking**: Comprehensive null checking for all operations
+- **Empty String Handling**: Graceful handling of empty configuration values
+- **Module Availability**: Safe handling of missing simulator features module
+- **Feature Conflicts**: Proper handling of existing god_names features
 
 ## Integration Examples
 
-### Basic God Action
-```csharp
-// Get gods module interface
-IGodsModule godsModule = scene.RequestModuleInterface<IGodsModule>();
-
-// Kick a user
-UUID godID = // ... god user ID
-UUID targetID = // ... target user ID
-godsModule.KickUser(godID, targetID, 0, "Violating terms of service");
-
-// Freeze a user
-godsModule.KickUser(godID, targetID, 1, "Suspended for review");
-
-// Unfreeze a user
-godsModule.KickUser(godID, targetID, 2, "Suspension lifted");
+### Basic Module Setup
+```ini
+[GodNames]
+Enabled = true
+FullNames = "Grid Admin"
+Surnames = "Admin"
 ```
 
-### Grid Administration
+### Programmatic Integration
 ```csharp
-// Grid-wide kick (requires grid god powers)
-IGodsModule godsModule = scene.RequestModuleInterface<IGodsModule>();
-godsModule.GridKickUser(violatorID, "Grid-wide ban for severe violations");
+// Access god names feature data
+ISimulatorFeaturesModule features = scene.RequestModuleInterface<ISimulatorFeaturesModule>();
+if (features != null)
+{
+    // God names automatically included in simulator features
+    // when GodNamesModule is enabled and configured
+}
 ```
 
-### God Power Management
+### Viewer Feature Access
 ```csharp
-// Handle god power requests programmatically
-IGodsModule godsModule = scene.RequestModuleInterface<IGodsModule>();
-godsModule.RequestGodlikePowers(userID, sessionID, authToken, true);
+// Conceptual viewer-side code
+bool CheckIfGodUser(string firstName, string lastName)
+{
+    var godNames = simulatorFeatures["god_names"];
+    string fullName = $"{firstName} {lastName}";
+
+    // Check full names
+    if (godNames["full_names"].Contains(fullName))
+        return true;
+
+    // Check surnames
+    if (godNames["last_names"].Contains(lastName))
+        return true;
+
+    return false;
+}
 ```
 
 ## Migration Notes
 
 ### Factory Integration
 - **Mono.Addins Removal**: Migrated from plugin-based to factory-based loading
-- **Always Enabled**: Module loaded by default as essential functionality
-- **No Configuration**: Module requires no configuration settings
+- **Configuration-based Loading**: Controlled via [GodNames] section configuration
+- **Default Behavior**: Disabled by default, requires explicit configuration
 - **Logging Integration**: Comprehensive debug and info logging for operations
 
-### Backward Compatibility
-- **API Compatibility**: All existing IGodsModule methods remain unchanged
-- **Event Compatibility**: Client event handling behavior unchanged
-- **CAPS Compatibility**: Capability handlers remain identical
-- **Cross-Region Compatibility**: Grid communication protocols unchanged
+### Configuration Migration
+Previous versions may have used different configuration approaches:
+```ini
+# New explicit configuration required
+[GodNames]
+Enabled = true
+FullNames = "Admin Names"
+Surnames = "Admin Surnames"
+```
 
 ### Dependencies
+- **Simulator Features**: Requires ISimulatorFeaturesModule for viewer integration
 - **Scene Management**: Integration with scene and region lifecycle
-- **Client API**: Client event handling for god power requests
-- **Dialog Module**: Optional dependency for user notifications (graceful degradation)
-- **Message Transfer**: Cross-region instant messaging for grid actions
-- **NPC Module**: Optional dependency for NPC handling
+- **Viewer Support**: Compatible viewers required for god name display
+- **Configuration System**: Depends on Nini configuration framework
 
 ## Troubleshooting
 
 ### Common Issues
 
-#### God Powers Not Working
-- **Permission Check**: Verify user has god permissions in scene
-- **God Level**: Check god level hierarchy and restrictions
-- **Session Validation**: Ensure session IDs match for requests
-- **Module Loading**: Verify GodsModule is loaded properly
+#### Module Not Loading
+- **Check Configuration**: Ensure [GodNames] section exists with Enabled = true
+- **Name Lists**: Verify FullNames and/or Surnames are configured
+- **Log Messages**: Check for loading debug messages in server logs
+- **Case Sensitivity**: Configuration values are case-sensitive
 
-#### Kick Commands Failing
-- **Authority Level**: Verify kicking god has sufficient level
-- **Target Validation**: Ensure target user exists and is accessible
-- **Cross-Region**: Check instant messaging for non-local targets
-- **NPC Handling**: Verify NPC module availability for NPC targets
+#### God Names Not Displaying
+- **Viewer Support**: Ensure viewer supports god names feature
+- **Feature Module**: Verify ISimulatorFeaturesModule is available
+- **Configuration Syntax**: Check comma-separated name list syntax
+- **Name Matching**: Verify exact name matching in configuration
 
-#### CAPS Handler Issues
-- **Registration**: Check CAPS handler registration in logs
-- **Request Format**: Verify CAPS request data format
-- **Authentication**: Ensure proper god session validation
-- **HTTP Status**: Check HTTP response codes for error details
-
-#### Cross-Region Actions
-- **Message Transfer**: Verify message transfer module availability
-- **Grid Communication**: Check instant messaging connectivity
-- **Authority Propagation**: Ensure grid god authority is recognized
-- **Service Agent**: Verify service god agent ID configuration
+#### Performance Issues
+- **List Size**: Large name lists may impact memory usage
+- **Feature Requests**: Monitor frequency of simulator features requests
+- **Network Usage**: Large name lists increase feature data transmission
+- **Caching**: Ensure viewer properly caches simulator features
 
 ## Usage Examples
 
-### Administrative Commands
-```csharp
-// Emergency user kick
-IGodsModule gods = scene.RequestModuleInterface<IGodsModule>();
-gods.KickUser(adminID, griefer ID, 0, "Emergency removal for griefing");
-
-// Temporary freeze for investigation
-gods.KickUser(adminID, suspectID, 1, "Frozen pending investigation");
-
-// Mass freeze all users (emergency only)
-gods.KickUser(adminID, GodsModule.ALL_AGENTS, 1, "Emergency server maintenance");
+### Standard Grid Configuration
+```ini
+[GodNames]
+Enabled = true
+FullNames = "Grid Administrator, Support Manager"
+Surnames = "Linden, Admin, Support, Staff"
 ```
 
-### Event-Driven Actions
-```csharp
-// Automatic god power handling
-void OnNewClient(IClientAPI client)
-{
-    client.OnRequestGodlikePowers += (agentID, sessionID, token, godLike) =>
-    {
-        IGodsModule gods = scene.RequestModuleInterface<IGodsModule>();
-        gods.RequestGodlikePowers(agentID, sessionID, token, godLike);
-    };
-}
+### Educational Grid Setup
+```ini
+[GodNames]
+Enabled = true
+FullNames = "Professor Smith, Dean Johnson, Campus Security"
+Surnames = "Faculty, Staff, Security, Admin"
 ```
 
-### Grid Management
-```csharp
-// Grid-wide enforcement
-void HandleSevereViolation(UUID violatorID, string evidence)
-{
-    IGodsModule gods = scene.RequestModuleInterface<IGodsModule>();
-    gods.GridKickUser(violatorID, $"Grid ban: {evidence}");
-
-    // Log the action
-    m_log.WarnFormat("Grid ban issued for {0}: {1}", violatorID, evidence);
-}
+### Corporate Virtual World
+```ini
+[GodNames]
+Enabled = true
+FullNames = "IT Administrator, HR Manager, Facilities Coordinator"
+Surnames = "Admin, Manager, Coordinator, Executive, IT"
 ```
 
-This documentation reflects the GodsModule implementation in `src/OpenSim.Region.CoreModules/Avatar/Gods/GodsModule.cs` and its integration with the factory-based module loading system.
+### Event-Specific Configuration
+```ini
+[GodNames]
+Enabled = true
+FullNames = "Event Host, Technical Support, Registration Desk"
+Surnames = "Host, Support, Staff, Organizer, Volunteer"
+```
+
+This documentation reflects the GodNamesModule implementation in `src/OpenSim.Region.OptionalModules/ViewerSupport/GodNamesModule.cs` and its integration with the factory-based module loading system.
+
+
 
 # Web Links:
 
 # Tags ( links ):
-[[akisim|AkiSim]]
-
+[[AkiSim]]
 # Status:
