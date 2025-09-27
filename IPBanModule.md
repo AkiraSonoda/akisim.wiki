@@ -1,10 +1,4 @@
----
-title:     [IPBanModule]
-aliases:
-created:   2025-09-27 23:47
-tags:
----
-# IPBanModule
+# IPBanModule Technical Documentantion
 
 ## Overview
 
