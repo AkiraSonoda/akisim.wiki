@@ -212,7 +212,7 @@ Or for ubODE Physics:
 
 ## UI & Interface
 - [x] [[DynamicFloater]]
-- [x] [[DynamicMenu]]
+- [x] [[DynamicMenuModule]]
 - [x] [[SpecialUI]]
 - [x] [[UrlModule]]
 - [x] [[UploadBakedTextureModule]]
