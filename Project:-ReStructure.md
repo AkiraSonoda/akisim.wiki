@@ -223,7 +223,7 @@ Or for ubODE Physics:
 - [x] [[AutoBackupModule]]
 - [x] [[SerialiserModule]]
 - [x] [[WebSocketEchoModule]]
-- [x] [[XBakes.Module]]
+- [x] [[XBakesModule]]
 - [x] [[XCallingCard]]
 - [x] [[EstateModule]]
 - [x] [[EstateManagementModule]]
