@@ -196,7 +196,7 @@ Or for ubODE Physics:
 
 ## Grid & Hypergrid
 - [x] [[RegionGridServicesConnector]]
-- [x] [[GridServiceThrottleModule]]
+- [x] [[ServiceThrottleModule]] - also known as GridServiceThrottleModule
 - [x] [[NeighbourServicesOutConnector]]
 
 ## Special Features
