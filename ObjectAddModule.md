@@ -1,194 +1,359 @@
+# ObjectAddModule Technical Documentation
+
 ## Overview
 
-The `ObjectAdd` module is a region capability module that handles HTTP-based object creation requests in OpenSim. It provides a capabilities endpoint that allows clients to create primitive objects (prims) in the virtual world through POST requests containing object geometry and property data.
+The ObjectAddModule is a region module responsible for handling object creation requests from viewers through the HTTP capabilities system. It provides the core functionality for users to create primitive objects (prims) in the virtual world environment.
 
-## Location
+## Module Classification
 
-**File:** `src/OpenSim.Region.ClientStack.LindenCaps/ObjectCaps/ObjectAdd.cs`  
-**Namespace:** `OpenSim.Region.ClientStack.Linden`
+- **Type**: INonSharedRegionModule
+- **Namespace**: OpenSim.Region.ClientStack.Linden
+- **Assembly**: OpenSim.Region.ClientStack.LindenCaps
+- **Factory Integration**: ✅ Integrated in ModuleFactory.cs
 
-## Dependencies
+## Core Functionality
 
-This module uses **Mono.Addins** for automatic discovery and loading:
-- `[Extension(Path = "/OpenSim/RegionModules", NodeName = "RegionModule", Id = "ObjectAdd")]`
+### Primary Purpose
 
-### Key Dependencies
-- `OpenSim.Region.Framework.Interfaces.INonSharedRegionModule`
-- `OpenSim.Framework.Capabilities.Caps`
-- `OpenSim.Region.Framework.Scenes.Scene`
-- `OpenMetaverse.StructuredData` (OSD format parsing)
+The ObjectAddModule enables users to create new primitive objects in the scene through HTTP-based capability requests. It handles the complete workflow from request parsing to object instantiation in the virtual world.
 
-## Functionality
+### Key Capabilities
 
-### Core Features
-- Provides HTTP capability endpoint for object creation
-- Handles both v1 and v2 protocol formats for object data
-- Processes complex primitive geometry parameters
-- Validates permissions before object creation
-- Creates `SceneObjectGroup` instances in the world
+1. **Object Creation**: Processes requests to create new primitive objects
+2. **Geometry Processing**: Handles complex primitive shape parameters and geometry
+3. **Permission Validation**: Enforces object creation permissions and policies
+4. **Position Calculation**: Determines appropriate object placement using raycast algorithms
+5. **Property Management**: Sets object properties including permissions, materials, and flags
 
-### Object Creation Pipeline
-1. **Request Validation** - Validates scene presence and request format
-2. **Data Parsing** - Extracts object parameters from OSD map
-3. **Position Calculation** - Uses raycast to determine placement position
-4. **Permission Check** - Verifies user can rez objects at target location
-5. **Shape Creation** - Builds `PrimitiveBaseShape` with geometry data
-6. **Object Instantiation** - Creates and configures `SceneObjectGroup`
-7. **Response** - Returns local ID of created object
+## Technical Architecture
 
-## API Endpoint
+### Module Lifecycle
 
-### Request Format
-- **Method:** POST
-- **Content-Type:** application/llsd+xml (OSD format)
-- **Authentication:** Requires valid scene presence
+```csharp
+// Module initialization sequence
+1. Initialise(IConfigSource) - Module setup and configuration
+2. AddRegion(Scene) - Register with scene and hook capability events
+3. RegionLoaded(Scene) - Final setup after all modules loaded
+4. RegisterCaps(UUID, Caps) - Register HTTP capability handlers
+```
 
-### Protocol Versions
+### HTTP Capability Registration
 
-#### Version 2 (Modern Format)
+The module registers the "ObjectAdd" capability with the scene's capability system:
+
+```csharp
+caps.RegisterSimpleHandler("ObjectAdd", new SimpleOSDMapHandler("POST", capPath,
+    delegate (IOSHttpRequest httpRequest, IOSHttpResponse httpResponse, OSDMap map)
+    {
+        ProcessAdd(httpRequest, httpResponse, map, agentID);
+    }));
+```
+
+## Request Processing
+
+### Input Data Formats
+
+The module supports two data format versions for backward compatibility:
+
+#### Version 2 Format (Current)
 ```json
 {
   "ObjectData": {
-    "BypassRaycast": "boolean",
-    "EveryoneMask": "binary",
-    "Flags": "binary", 
-    "GroupMask": "binary",
-    "Material": "integer",
-    "NextOwnerMask": "binary",
-    "PCode": "integer",
+    "BypassRaycast": boolean,
+    "EveryoneMask": uint,
+    "Flags": uint,
+    "GroupMask": uint,
+    "Material": int,
+    "NextOwnerMask": uint,
+    "PCode": int,
     "Path": {
-      "Begin": "integer",
-      "Curve": "integer",
-      "End": "integer",
-      "RadiusOffset": "integer",
-      "Revolutions": "integer",
-      "ScaleX": "integer",
-      "ScaleY": "integer",
-      "ShearX": "integer",
-      "ShearY": "integer",
-      "Skew": "integer",
-      "TaperX": "integer",
-      "TaperY": "integer",
-      "Twist": "integer",
-      "TwistBegin": "integer"
+      "Begin": int,
+      "Curve": int,
+      "End": int,
+      "RadiusOffset": int,
+      "Revolutions": int,
+      "ScaleX": int,
+      "ScaleY": int,
+      "ShearX": int,
+      "ShearY": int,
+      "Skew": int,
+      "TaperX": int,
+      "TaperY": int,
+      "Twist": int,
+      "TwistBegin": int
     },
     "Profile": {
-      "Begin": "integer",
-      "Curve": "integer", 
-      "End": "integer",
-      "Hollow": "integer"
+      "Begin": int,
+      "Curve": int,
+      "End": int,
+      "Hollow": int
     },
-    "RayEnd": ["float", "float", "float"],
-    "RayStart": ["float", "float", "float"],
-    "RayTargetId": "uuid",
-    "RayEndIsIntersection": "boolean",
-    "Scale": ["float", "float", "float"],
-    "Rotation": ["float", "float", "float", "float"],
-    "State": "integer",
-    "LastAttachPoint": "integer"
+    "RayEnd": [x, y, z],
+    "RayStart": [x, y, z],
+    "RayEndIsIntersection": boolean,
+    "RayTargetId": UUID,
+    "Rotation": [x, y, z, w],
+    "Scale": [x, y, z],
+    "State": int,
+    "LastAttachPoint": int
   },
   "AgentData": {
-    "GroupId": "uuid"
+    "GroupId": UUID
   }
 }
 ```
 
-#### Version 1 (Legacy Format)
-Uses flat key-value structure with lowercase snake_case field names.
+#### Version 1 Format (Legacy)
+Flat structure with snake_case property names for backward compatibility.
 
-### Response Format
+### Geometry Parameter Processing
+
+#### Path Parameters
+- **Begin/End**: Defines the extent of the path sweep
+- **Curve**: Specifies the path curve type (linear, circle, etc.)
+- **RadiusOffset**: Offset from the center during sweep
+- **Revolutions**: Number of complete rotations for helical paths
+- **Scale X/Y**: Cross-sectional scaling along the path
+- **Shear X/Y**: Skewing transformation of the cross-section
+- **Skew**: Rotation of the cross-section around the path
+- **Taper X/Y**: Scaling variation from start to end
+- **Twist/TwistBegin**: Rotation around the path axis
+
+#### Profile Parameters
+- **Begin/End**: Arc extent for curved profiles
+- **Curve**: Profile shape (square, circle, triangle, etc.)
+- **Hollow**: Interior hollowing amount (0-95%)
+
+## Object Creation Workflow
+
+### 1. Request Validation
+```csharp
+// Verify agent presence
+if(!m_scene.TryGetScenePresence(avatarID, out ScenePresence sp))
+{
+    httpResponse.StatusCode = (int)HttpStatusCode.Gone;
+    return;
+}
+```
+
+### 2. Position Calculation
+```csharp
+Vector3 pos = m_scene.GetNewRezLocation(
+    ray_start, ray_end, ray_target_id, rotation,
+    (bypass_raycast) ? (byte)1 : (byte)0,
+    (ray_end_is_intersection) ? (byte)1 : (byte)0,
+    true, scale, false);
+```
+
+### 3. Permission Checking
+```csharp
+if (!m_scene.Permissions.CanRezObject(1, avatarID, pos))
+{
+    httpResponse.StatusCode = (int)HttpStatusCode.Unauthorized;
+    return;
+}
+```
+
+### 4. Shape Creation
+```csharp
+PrimitiveBaseShape pbs = PrimitiveBaseShape.CreateBox();
+// Configure all geometric parameters
+pbs.PathBegin = (ushort)path_begin;
+pbs.PathCurve = (byte)path_curve;
+// ... additional parameter assignments
+```
+
+### 5. Object Instantiation
+```csharp
+SceneObjectGroup obj = m_scene.AddNewPrim(avatarID, group_id, pos, rotation, pbs);
+SceneObjectPart rootpart = obj.RootPart;
+// Configure object properties
+rootpart.Flags |= (PrimFlags)flags;
+rootpart.EveryoneMask = everyone_mask;
+// ... additional property assignments
+```
+
+### 6. Permission Update
+```csharp
+obj.InvalidateDeepEffectivePerms();
+```
+
+## Data Conversion Utilities
+
+### Binary Data Handling
+
+#### ReadUIntVal Method
+Converts OSD binary data to unsigned integers with proper endianness handling:
+
+```csharp
+private uint ReadUIntVal(OSD obj)
+{
+    byte[] tmp = obj.AsBinary();
+    if (BitConverter.IsLittleEndian)
+        Array.Reverse(tmp);
+    return Utils.BytesToUInt(tmp);
+}
+```
+
+#### ConvertUintToBytes Method
+Formats unsigned integers for LLSD binary encoding in response:
+
+```csharp
+private static string ConvertUintToBytes(uint val)
+{
+    byte[] resultbytes = Utils.UIntToBytes(val);
+    if (BitConverter.IsLittleEndian)
+        Array.Reverse(resultbytes);
+    return String.Format("<binary>{0}</binary>", Convert.ToBase64String(resultbytes));
+}
+```
+
+## Response Format
+
+### Success Response
 ```xml
 <llsd>
   <map>
     <key>local_id</key>
-    <binary>[base64_encoded_uint]</binary>
+    <binary>[base64-encoded-local-id]</binary>
   </map>
 </llsd>
 ```
 
-### Response Codes
-- **200 OK** - Object created successfully, returns local ID
-- **400 Bad Request** - Invalid request data or malformed parameters
-- **401 Unauthorized** - User lacks permission to rez objects at location
-- **410 Gone** - Avatar not present in scene
+### Error Responses
+- **400 Bad Request**: Invalid request format or missing required data
+- **401 Unauthorized**: Insufficient permissions to create objects
+- **410 Gone**: Agent no longer present in scene
 
-## Geometric Parameters
+## Integration Points
 
-### Path Parameters
-Control the extrusion path for complex shapes:
-- **Begin/End** - Path segment range (0-100)
-- **Curve** - Path curvature type
-- **RadiusOffset** - Radius modification along path
-- **Revolutions** - Number of twists along path
-- **Scale X/Y** - Cross-section scaling
-- **Shear X/Y** - Cross-section shearing
-- **Skew** - Path skewing
-- **Taper X/Y** - Cross-section tapering
-- **Twist/TwistBegin** - Rotation along path
+### Scene Manager Integration
+- Utilizes `Scene.GetNewRezLocation()` for intelligent object placement
+- Leverages `Scene.AddNewPrim()` for object creation
+- Integrates with `Scene.Permissions` for access control
 
-### Profile Parameters
-Define the cross-sectional shape:
-- **Begin/End** - Profile arc range
-- **Curve** - Profile curve type (circle, square, triangle, etc.)
-- **Hollow** - Interior hollowing amount
+### Capabilities System
+- Registers with the HTTP capabilities framework
+- Provides RESTful endpoint for object creation
+- Handles request routing and response formatting
 
-### Raycast Parameters
-Determine object placement:
-- **RayStart** - Starting point of placement ray
-- **RayEnd** - End point of placement ray  
-- **RayTargetId** - UUID of target object for surface placement
-- **RayEndIsIntersection** - Whether ray end represents surface intersection
-- **BypassRaycast** - Skip raycast and use exact position
+### Primitive System
+- Creates `PrimitiveBaseShape` objects with complex geometry
+- Configures `SceneObjectGroup` and `SceneObjectPart` properties
+- Manages object permissions and metadata
 
-## Security
+## Configuration
 
-### Permission Validation
-- Validates scene presence via `m_scene.TryGetScenePresence()`
-- Checks rez permissions via `m_scene.Permissions.CanRezObject()`
-- Calculates placement position using `m_scene.GetNewRezLocation()`
+### Module Configuration
+The module logs initialization and region loading events:
 
-### Input Validation
-- Validates OSD map structure and data types
-- Handles both v1 and v2 protocol formats gracefully
-- Catches parsing exceptions and returns appropriate error codes
-
-## Module Lifecycle
-
-1. **Initialise()** - No configuration required
-2. **AddRegion()** - Registers with scene event manager
-3. **RegionLoaded()** - No additional setup
-4. **RemoveRegion()** - Unregisters event handlers
-
-## Implementation Details
-
-### Data Type Handling
-- **Binary Fields** - Uses `ReadUIntVal()` to handle big-endian binary masks
-- **Vector/Quaternion** - Extracts from OSD arrays with error handling
-- **UUID Fields** - Direct OSD to UUID conversion
-
-### Shape Creation
-Creates `PrimitiveBaseShape` with full geometry parameters:
 ```csharp
-PrimitiveBaseShape pbs = PrimitiveBaseShape.CreateBox();
-// Apply all path, profile, and material parameters
-pbs.PathBegin = (ushort)path_begin;
-// ... configure remaining properties
+m_log.Info("ObjectAddModule initialized");
+m_log.InfoFormat("ObjectAddModule adding region {0}", scene.Name);
+m_log.InfoFormat("ObjectAddModule region loaded for {0}", scene.Name);
 ```
 
-### Object Integration
-- Creates `SceneObjectGroup` via `m_scene.AddNewPrim()`
-- Configures permissions masks and group ownership
-- Invalidates permissions cache for proper propagation
-- Returns local ID for client tracking
+### Capability Registration Logging
+```csharp
+m_log.InfoFormat("ObjectAddModule registering ObjectAdd capability at {0} for agent {1}",
+    capPath, agentID);
+```
 
-## Usage Notes
+## Security Considerations
 
-- Module automatically loads via Mono.Addins extension system
-- Supports complex primitive shapes through parametric geometry
-- Handles both viewer v1 and v2 protocol formats
-- Position calculation includes collision detection and ground clamping
-- Created objects inherit standard OpenSim physics and scripting capabilities
+### Permission Enforcement
+- Validates agent presence before processing requests
+- Checks object creation permissions through scene permission system
+- Enforces position-based restrictions for object placement
 
+### Input Validation
+- Validates OSD map structure and required fields
+- Handles malformed geometry parameters gracefully
+- Provides appropriate HTTP error codes for invalid requests
+
+### Resource Management
+- Limits object creation to authorized users
+- Integrates with scene's resource management systems
+- Ensures proper cleanup on request failures
+
+## Performance Characteristics
+
+### Request Processing
+- Synchronous processing of object creation requests
+- Efficient OSD data parsing and validation
+- Minimal memory allocation during request handling
+
+### Geometry Calculation
+- Leverages scene's optimized raycast algorithms
+- Efficient primitive shape creation and configuration
+- Fast permission checking through cached systems
+
+## Error Handling
+
+### Common Error Scenarios
+1. **Agent Disconnection**: Returns 410 Gone when agent no longer present
+2. **Permission Denial**: Returns 401 Unauthorized for insufficient permissions
+3. **Invalid Data**: Returns 400 Bad Request for malformed requests
+4. **Geometry Errors**: Graceful handling of invalid geometric parameters
+
+### Logging Strategy
+- Informational logging for normal operations
+- Error details captured through exception handling
+- Debug information available through scene logging
+
+## Dependencies
+
+### Core Framework Dependencies
+- `OpenSim.Framework` - Core data structures and utilities
+- `OpenSim.Region.Framework` - Scene and region management
+- `OpenMetaverse` - Protocol data types and utilities
+
+### Capability System Dependencies
+- `OpenSim.Framework.Capabilities` - HTTP capability framework
+- `OpenSim.Framework.Servers.HttpServer` - HTTP server infrastructure
+
+### Region Module Dependencies
+- Scene management for object creation and placement
+- Permission system for access control
+- Event system for capability registration
+
+## Future Enhancement Opportunities
+
+### Advanced Geometry Support
+- Support for mesh objects and complex geometries
+- Enhanced material and texture handling
+- Advanced physics property configuration
+
+### Performance Optimizations
+- Asynchronous request processing for complex operations
+- Batch object creation capabilities
+- Enhanced caching for frequently used shapes
+
+### Security Enhancements
+- Rate limiting for object creation requests
+- Enhanced validation for geometric parameters
+- Audit logging for object creation events
+
+## Troubleshooting
+
+### Common Issues
+1. **Objects Not Appearing**: Check permissions and position validation
+2. **Geometry Artifacts**: Verify path and profile parameter ranges
+3. **Permission Errors**: Validate user permissions and land settings
+
+### Debug Information
+- Enable scene logging for detailed operation traces
+- Monitor HTTP capability request/response patterns
+- Check agent presence and session validity
+
+### Configuration Verification
+- Ensure module is properly loaded in region configuration
+- Verify capability registration in scene startup logs
+- Confirm permission system configuration
+
+## Conclusion
+
+The ObjectAddModule provides essential object creation functionality for the OpenSimulator platform. Its robust architecture handles complex geometry parameters while maintaining security and performance standards. The module's integration with the capabilities system enables efficient HTTP-based object creation workflows essential for content creation in virtual worlds.
 
 
 # Web Links:
