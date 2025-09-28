@@ -1,3 +1,10 @@
+---
+title:     [SpecialUI]
+aliases:
+created:   2025-09-28 16:59
+tags:
+---
+
 # SpecialUIModule Technical Documentation
 
 ## Overview
