@@ -795,3 +795,14 @@ enabled = true
 ---
 
 *This documentation covers DynamicMenuModule as integrated with the factory-based loading system, removing dependency on Mono.Addins while maintaining full dynamic menu creation, permission-based access control, and script integration capabilities.*
+
+
+
+
+# Web Links:
+
+# Tags ( links ):
+[[akisim|AkiSim]]
+
+
+# Status:
